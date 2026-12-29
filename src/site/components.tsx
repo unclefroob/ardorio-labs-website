@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { icons, type IconName } from './icons'
 import { MotionContext, useMotion } from './motion'
-import { pageMeta, type PageName } from './pageMeta'
+import { pageMeta, related, type PageMeta, type PageName } from './pageMeta'
+import { JsonLd } from './JsonLd'
+import { crumbs, pageSchema } from './schema'
 
 /** Wraps a redesigned page: its search details, its styles and the pause state for its drawings. */
 export function SitePage({ page, children }: { page: PageName; children: ReactNode }) {
   const [paused, setPaused] = useState(false)
-  const meta: { path: string; title: string; description: string; ogImage?: string } =
-    pageMeta[page]
+  const meta: PageMeta = pageMeta[page]
+  const trail = crumbs(meta)
+  const next = related[page] ?? []
   return (
     <MotionContext.Provider value={{ paused, toggle: () => setPaused((p) => !p) }}>
       <SEO
@@ -19,7 +22,31 @@ export function SitePage({ page, children }: { page: PageName; children: ReactNo
         ogImage={meta.ogImage}
       />
       <div className="site-page">
+        <JsonLd data={pageSchema(meta)} />
+        {trail.length > 2 && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <ol className="wrap">
+              {trail.map(([name, path]) => (
+                <li key={path}>
+                  {path === meta.path ? (
+                    <span aria-current="page">{name}</span>
+                  ) : (
+                    <Link to={path}>{name}</Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         <div className={paused ? 'paused' : undefined}>{children}</div>
+        {next.length > 0 && (
+          <section className="wrap band">
+            <h2 className="display size-l" style={{ marginBottom: 40 }}>
+              Read next
+            </h2>
+            <PageCards pages={next} />
+          </section>
+        )}
       </div>
     </MotionContext.Provider>
   )
@@ -44,19 +71,21 @@ export function Actions({ children }: { children: ReactNode }) {
 export function Button({
   href,
   outline,
+  download,
   children,
 }: {
   href: string
   outline?: boolean
+  download?: boolean
   children: ReactNode
 }) {
   const className = `button ${outline ? 'button-outline' : 'button-solid'}`
-  return href.startsWith('/') ? (
+  return href.startsWith('/') && !download ? (
     <Link to={href} className={className}>
       {children}
     </Link>
   ) : (
-    <a href={href} className={className}>
+    <a href={href} className={className} download={download}>
       {children}
     </a>
   )
@@ -312,6 +341,93 @@ export function Quote({ tight, children }: { tight?: boolean; children: ReactNod
           <span>Calum Batey</span>, founder of PathIQ
         </footer>
       </blockquote>
+    </section>
+  )
+}
+
+/** Links to other pages, each with its description. */
+export function PageCards({ pages }: { pages: PageName[] }) {
+  return (
+    <div className="cols-3 page-cards">
+      {pages.map((p) => (
+        <Link key={p} to={pageMeta[p].path} className="panel">
+          <h3 className="display size-m">{pageMeta[p].name}</h3>
+          <p className="copy">{pageMeta[p].description}</p>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+/** A link to someone else's page that backs up what the text says. */
+export function Source({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="source">
+      {children}
+    </a>
+  )
+}
+
+/** A table that turns into a labelled list on phones. */
+export function CompareTable({
+  columns,
+  rows,
+}: {
+  columns: string[]
+  rows: [string, ...ReactNode[]][]
+}) {
+  return (
+    <table className="compare lined">
+      <thead>
+        <tr>
+          {columns.map((c, i) => (
+            <th key={i} scope="col">
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([head, ...cells]) => (
+          <tr key={head}>
+            <th scope="row">{head}</th>
+            {cells.map((cell, i) => (
+              <td key={i} data-l={columns[i + 1]}>
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** A full-width section with a heading. */
+export function Section({
+  id,
+  title,
+  intro,
+  tint,
+  children,
+}: {
+  id?: string
+  title: string
+  intro?: ReactNode
+  tint?: boolean
+  children: ReactNode
+}) {
+  return (
+    <section id={id} className={tint ? 'tint' : undefined}>
+      <div className="wrap band">
+        <div className="stack" style={{ marginBottom: 48 }}>
+          <h2 className="display size-l" style={{ maxWidth: '24ch' }}>
+            {title}
+          </h2>
+          {intro && <p className="copy">{intro}</p>}
+        </div>
+        {children}
+      </div>
     </section>
   )
 }

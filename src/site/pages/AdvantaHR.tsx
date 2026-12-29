@@ -900,6 +900,12 @@ export default function AdvantaHR() {
             <MoreLink href="/advanta-hr/people-at-work-survey-replacement#duties">
               What employers have to do
             </MoreLink>
+            <MoreLink href="/advanta-hr/psychosocial-hazards-examples">
+              Psychosocial hazards, with examples
+            </MoreLink>
+            <MoreLink href="/advanta-hr/psychosocial-risk-register-template">
+              Free risk register template
+            </MoreLink>
           </div>
         </div>
       </section>

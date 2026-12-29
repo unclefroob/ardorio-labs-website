@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 import SEO from '../../components/SEO'
+import { JsonLd } from '../../site/JsonLd'
+import { breadcrumbSchema } from '../../site/schema'
 
 const scope = [
   'Product strategy and positioning',
@@ -67,11 +69,12 @@ export default function RosterioCaseStudy() {
   return (
     <div className="pt-14">
       <SEO
-        title="Rosterio | Workforce Management Platform Case Study"
-        description="How Ardorio built Rosterio, its own full-stack workforce operating system for shift-based businesses, from scheduling and auto-fill to GPS attendance and payroll export."
+        title="How We Built Rosterio Rostering Software"
+        description="How Ardorio made Rosterio, its own rostering software for shift-based businesses, from scheduling and auto-fill to GPS clock-in and payroll export."
         canonical="/work/rosterio"
         type="article"
       />
+      <JsonLd data={[breadcrumbSchema({ name: 'Rosterio', path: '/work/rosterio' })]} />
       <div className="divider" />
 
       {/* Back */}

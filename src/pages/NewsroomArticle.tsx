@@ -3,6 +3,8 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
+import { JsonLd } from '../site/JsonLd'
+import { articleSchema, breadcrumbSchema } from '../site/schema'
 import { builtNews, listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
 import { renderMarkdown } from '../lib/markdown'
 
@@ -57,6 +59,20 @@ export default function NewsroomArticle() {
         canonical={`/newsroom/${item.slug}`}
         ogImage={item.image || undefined}
         type="article"
+      />
+      <JsonLd
+        data={[
+          breadcrumbSchema({ name: item.title, path: `/newsroom/${item.slug}` }),
+          articleSchema({
+            type: 'NewsArticle',
+            headline: item.title,
+            description: item.excerpt,
+            path: `/newsroom/${item.slug}`,
+            published: item.date,
+            modified: item.updatedAt,
+            image: item.image,
+          }),
+        ]}
       />
 
       <div className="divider" />

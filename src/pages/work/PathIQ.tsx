@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 import SEO from '../../components/SEO'
+import { JsonLd } from '../../site/JsonLd'
+import { breadcrumbSchema } from '../../site/schema'
 import PathIQEvalFlow from '../../components/PathIQEvalFlow'
 import PathIQProductMap from '../../components/PathIQProductMap'
 import PathIQMarkets from '../../components/PathIQMarkets'
@@ -42,11 +44,12 @@ export default function PathIQCaseStudy() {
   return (
     <div className="pt-14">
       <SEO
-        title="PathIQ | AI-Powered Career Platform Case Study"
-        description="How Ardorio built PathIQ, an AI-powered career exploration platform for Australian students, schools, and universities, from zero to live."
+        title="How We Built the PathIQ Career Platform"
+        description="How Ardorio took PathIQ from a founder’s idea to a live career platform for Australian students, schools and universities, with AI marking and its own CRM."
         canonical="/work/pathiq"
         type="article"
       />
+      <JsonLd data={[breadcrumbSchema({ name: 'PathIQ', path: '/work/pathiq' })]} />
       <div className="divider" />
 
       {/* Back */}

@@ -26,8 +26,10 @@ export default function PathIQ() {
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
               <img
                 src="/clients/pathiq-mark.png"
+                width={160}
+                height={166}
                 alt=""
-                style={{ height: 24, filter: 'brightness(0) invert(1)' }}
+                style={{ height: 24, width: 'auto', filter: 'brightness(0) invert(1)' }}
               />
               PathIQ, for career exploration
             </span>

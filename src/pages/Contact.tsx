@@ -86,7 +86,7 @@ export default function Contact() {
   return (
     <div className="pt-14">
       <SEO
-        title="Contact"
+        title="Talk to a Custom Software Team"
         description="Tell Ardorio about the job your systems can't do. Custom CRMs, staff apps, internal tools, AI training and new products for Australian businesses."
         canonical="/contact"
       />

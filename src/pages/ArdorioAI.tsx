@@ -15,6 +15,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import SEO from '../components/SEO'
+import { JsonLd } from '../site/JsonLd'
+import { pageSchema } from '../site/schema'
 import GlowMark from '../components/GlowMark'
 import Sparkles from '../components/Sparkles'
 
@@ -103,10 +105,19 @@ export default function ArdorioAI() {
   return (
     <div className="pt-14">
       <SEO
-        title="Ardorio AI | An AI layer for your business"
-        description="Ardorio AI is an AI layer over the tools you already use. It answers from your own knowledge, drafts in your voice, and does your team's repetitive work."
+        fullTitle="AI Assistant for Business Knowledge | Ardorio AI"
+        description="An AI assistant that answers from your own documents, drafts in your voice and handles repetitive work, on top of the tools your business already uses."
         canonical="/ardorio-ai"
         ogImage="/og-ardorio-ai.png"
+      />
+      <JsonLd
+        data={pageSchema({
+          kind: 'product',
+          name: 'Ardorio AI',
+          path: '/ardorio-ai',
+          title: 'Ardorio AI',
+          description: 'An AI assistant that answers from your own documents and drafts in your voice.',
+        })}
       />
       <div className="divider" />
 
@@ -115,7 +126,7 @@ export default function ArdorioAI() {
         <div className="relative z-[1] max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12 items-center">
             <div className="lg:col-span-7">
-              <p className="label mb-6">Ardorio AI</p>
+              <p className="label mb-6">Ardorio AI, an assistant that knows your business</p>
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-ink">
                 An AI layer for
                 <br />

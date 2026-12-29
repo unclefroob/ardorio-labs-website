@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 import SiteLayout from './site/SiteLayout'
 import ScrollManager from './site/ScrollManager'
 import Home from './site/pages/Home'
@@ -12,6 +12,19 @@ import AITraining from './site/pages/AITraining'
 import AppIdea from './site/pages/AppIdea'
 import PeopleAtWork from './site/pages/PeopleAtWork'
 import CustomVsOffTheShelf from './site/pages/CustomVsOffTheShelf'
+import StaffApps from './site/pages/StaffApps'
+import SpreadsheetToApp from './site/pages/SpreadsheetToApp'
+import AIAutomation from './site/pages/AIAutomation'
+import ClientPortals from './site/pages/ClientPortals'
+import SoftwareCost from './site/pages/SoftwareCost'
+import ChooseCompany from './site/pages/ChooseCompany'
+import Hazards from './site/pages/Hazards'
+import RiskRegister from './site/pages/RiskRegister'
+import VicRegulations from './site/pages/VicRegulations'
+import PulseQuestions from './site/pages/PulseQuestions'
+import Guides from './site/pages/Guides'
+import NotFound from './site/pages/NotFound'
+import { pageMeta } from './site/pageMeta'
 import ArdorioAI from './pages/ArdorioAI'
 import Services from './pages/Services'
 import ServiceDetail from './pages/ServiceDetail'
@@ -113,13 +126,21 @@ function LegacyInvoiceRedirect() {
   return <Navigate to={salesInvoicePath(pathname, search, hash)} replace />
 }
 
-// Client dashboards share the /:slug pattern, so anything one segment deep that
-// isn't one of our own pages is a client's.
-const PUBLIC_PAGES = ['', 'ardorio-ai', 'ai-native-crm', 'rosterio', 'pathiq', 'advanta-hr', 'services', 'work', 'contact', 'newsroom']
+// First part of every public address. Client dashboards share the /:slug pattern,
+// so anything one part long that isn't listed here is a client's.
+const PUBLIC_SECTIONS = new Set([
+  ...Object.values(pageMeta).map((p) => p.path.split('/')[1]),
+  'ardorio-ai',
+  'services',
+  'work',
+  'contact',
+  'newsroom',
+])
+
+const section = (pathname: string) => pathname.split('/')[1] ?? ''
 
 function isClientDashboard(pathname: string) {
-  const [first, ...rest] = pathname.replace(/^\/|\/$/g, '').split('/')
-  return rest.length === 0 && !PUBLIC_PAGES.includes(first)
+  return !PUBLIC_SECTIONS.has(section(pathname)) && pathname.replace(/\/$/, '').split('/').length === 2
 }
 
 /** Every route, without a router, so the build can render pages to HTML. */
@@ -131,6 +152,12 @@ export function AppRoutes() {
     <ClientAuthProvider>
       <SeoHeadCleanup />
       <ScrollManager />
+      {/* Client dashboards, invoices and sign-in pages stay out of search results. */}
+      {!PUBLIC_SECTIONS.has(section(pathname)) && (
+        <Helmet>
+          <meta name="robots" content="noindex" />
+        </Helmet>
+      )}
       <Suspense fallback={<div className="min-h-screen" />}>
       <Routes>
         {/* Admin routes — no Navbar/Footer */}
@@ -185,16 +212,27 @@ export function AppRoutes() {
         <Route path="/*" element={
           <SiteLayout light={isClientDashboard(pathname)}>
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path={pageMeta.Home.path} element={<Home />} />
+                <Route path={pageMeta.CustomCRM.path} element={<CustomCRM />} />
+                <Route path={pageMeta.Rosterio.path} element={<Rosterio />} />
+                <Route path={pageMeta.PathIQ.path} element={<PathIQ />} />
+                <Route path={pageMeta.AdvantaHR.path} element={<AdvantaHR />} />
+                <Route path={pageMeta.PeopleAtWork.path} element={<PeopleAtWork />} />
+                <Route path={pageMeta.CustomVsOffTheShelf.path} element={<CustomVsOffTheShelf />} />
+                <Route path={pageMeta.AITraining.path} element={<AITraining />} />
+                <Route path={pageMeta.AppIdea.path} element={<AppIdea />} />
+                <Route path={pageMeta.StaffApps.path} element={<StaffApps />} />
+                <Route path={pageMeta.SpreadsheetToApp.path} element={<SpreadsheetToApp />} />
+                <Route path={pageMeta.AIAutomation.path} element={<AIAutomation />} />
+                <Route path={pageMeta.ClientPortals.path} element={<ClientPortals />} />
+                <Route path={pageMeta.SoftwareCost.path} element={<SoftwareCost />} />
+                <Route path={pageMeta.ChooseCompany.path} element={<ChooseCompany />} />
+                <Route path={pageMeta.Hazards.path} element={<Hazards />} />
+                <Route path={pageMeta.RiskRegister.path} element={<RiskRegister />} />
+                <Route path={pageMeta.VicRegulations.path} element={<VicRegulations />} />
+                <Route path={pageMeta.PulseQuestions.path} element={<PulseQuestions />} />
+                <Route path={pageMeta.Guides.path} element={<Guides />} />
                 <Route path="/ardorio-ai" element={<ArdorioAI />} />
-                <Route path="/ai-native-crm" element={<CustomCRM />} />
-                <Route path="/rosterio" element={<Rosterio />} />
-                <Route path="/pathiq" element={<PathIQ />} />
-                <Route path="/advanta-hr" element={<AdvantaHR />} />
-                <Route path="/advanta-hr/people-at-work-survey-replacement" element={<PeopleAtWork />} />
-                <Route path="/guides/custom-software-vs-off-the-shelf" element={<CustomVsOffTheShelf />} />
-                <Route path="/services/training" element={<AITraining />} />
-                <Route path="/services/mvp" element={<AppIdea />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:slug" element={<ServiceDetail />} />
                 <Route path="/work" element={<Work />} />
@@ -204,6 +242,7 @@ export function AppRoutes() {
                 <Route path="/newsroom" element={<Newsroom />} />
                 <Route path="/newsroom/:slug" element={<NewsroomArticle />} />
                 <Route path="/:slug" element={<ClientDashboard />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
           </SiteLayout>
         } />

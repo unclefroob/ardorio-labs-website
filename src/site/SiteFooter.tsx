@@ -6,8 +6,9 @@ const columns = [
     title: 'What we make',
     links: [
       ['CRMs', '/ai-native-crm'],
-      ['Staff apps and intranets', '/#intranet'],
-      ['Internal tools', '/#tools'],
+      ['Staff apps and intranets', '/services/staff-apps'],
+      ['Internal tools', '/services/spreadsheet-to-app'],
+      ['Client portals', '/services/client-portals'],
       ['New products', '/services/mvp'],
       ['AI and automation', '/services/applied-ai'],
       ['AI training', '/services/training'],
@@ -27,6 +28,7 @@ const columns = [
     links: [
       ['Services', '/services'],
       ['Work', '/work'],
+      ['Guides', '/guides'],
       ['Newsroom', '/newsroom'],
       ['Contact', '/contact'],
       ['Client login', '/login'],

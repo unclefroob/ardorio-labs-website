@@ -65,8 +65,10 @@ export default function Home() {
           >
             <img
               src="/clients/pathiq-mark.png"
+              width={160}
+              height={166}
               alt=""
-              style={{ height: 28, filter: 'brightness(0) invert(1)' }}
+              style={{ height: 28, width: 'auto', filter: 'brightness(0) invert(1)' }}
             />
             PathIQ
           </span>
@@ -300,6 +302,7 @@ export default function Home() {
             <p className="copy">
               We’re doing this with Ritchies now, for the apps that run their stores.
             </p>
+            <MoreLink href="/services/staff-apps">More about staff apps and intranets</MoreLink>
           </div>
         </div>
       </section>
@@ -370,6 +373,11 @@ export default function Home() {
           <IconItem icon="plug" title="Joining up what you have">
             Keep the systems you like. We’ll connect them so nobody types things twice.
           </IconItem>
+        </div>
+        <div style={{ marginTop: 40, display: 'flex', gap: '12px 36px', flexWrap: 'wrap' }}>
+          <MoreLink href="/services/spreadsheet-to-app">Turn a spreadsheet into an app</MoreLink>
+          <MoreLink href="/services/applied-ai">AI automation examples</MoreLink>
+          <MoreLink href="/services/client-portals">Client portals</MoreLink>
         </div>
       </section>
       <section className="tint">
@@ -504,11 +512,19 @@ export default function Home() {
         </Question>
         <Question q="How much does custom software cost?">
           It depends on how many people will use it, what it connects to and how much has to move
-          across. You’ll have the full price in writing before you commit.
+          across. You’ll have the full price in writing before you commit.{' '}
+          <Link to="/guides/custom-software-cost" className="source">
+            See what affects the cost
+          </Link>
+          .
         </Question>
         <Question q="Can you replace our Excel spreadsheet?">
           Yes, or an old Access database. We move the data across and give everyone a proper screen
-          to use.
+          to use.{' '}
+          <Link to="/services/spreadsheet-to-app" className="source">
+            How a spreadsheet becomes an app
+          </Link>
+          .
         </Question>
         <Question q="I have an app idea. Where do I start?">
           With who it’s for and the smallest version worth launching, which people call an MVP.{' '}

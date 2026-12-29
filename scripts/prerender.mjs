@@ -26,7 +26,9 @@ try {
   )
 }
 
-const { paths, render } = await import(pathToFileURL(resolve('dist-ssr/prerender.js')).href)
+const { lastChecked, paths, render } = await import(
+  pathToFileURL(resolve('dist-ssr/prerender.js')).href
+)
 
 const HEAD_TAG = /<title>[\s\S]*?<\/title>|<meta [^>]*\/?>|<link rel="canonical"[^>]*\/?>/g
 // Tags each page sets for itself. The template's copies would contradict them.
@@ -73,7 +75,14 @@ for (const path of all) {
   )
 }
 
-const url = (p) => `  <url>\n    <loc>https://ardorio.co${p}</loc>\n  </url>`
+// Dates are only given where we know them: guides and news.
+const newsDates = new Map(
+  news.map((n) => [`/newsroom/${n.slug}`, (n.updatedAt || n.date).slice(0, 10)]),
+)
+const url = (p) => {
+  const changed = lastChecked(p) ?? newsDates.get(p)
+  return `  <url>\n    <loc>https://ardorio.co${p}</loc>${changed ? `\n    <lastmod>${changed}</lastmod>` : ''}\n  </url>`
+}
 writeFileSync(
   `${dist}/sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(url).join('\n')}\n</urlset>\n`,

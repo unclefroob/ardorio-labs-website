@@ -42,6 +42,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://ardorio.co/#organization",
       "name": "Ardorio",
       "legalName": "Ardorio Pty Ltd",
       "identifier": {
@@ -63,10 +64,10 @@
         "availableLanguage": "English",
         "areaServed": ["AU", "NZ"]
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Australia"
-      },
+      "areaServed": [
+        { "@type": "Country", "name": "Australia" },
+        { "@type": "Country", "name": "New Zealand" }
+      ],
       "knowsAbout": [
         "Custom software development",
         "Custom CRM development",

@@ -384,6 +384,88 @@
   flex-wrap: wrap;
 }
 
+/* Breadcrumbs sit over the top padding of the hero, so the light still starts at the header. */
+.site-page {
+  position: relative;
+}
+.site-page .crumbs {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 14px;
+  font-size: 15px;
+  color: #bdb3cc;
+}
+.site-page .crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.site-page .crumbs li + li::before {
+  content: '/';
+  margin-right: 10px;
+  color: #6e5896;
+}
+@media (max-width: 900px) {
+  .site-page .crumbs ol {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .site-page .crumbs li:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.site-page .page-cards {
+  gap: 20px;
+}
+.site-page .page-cards a {
+  display: block;
+  padding: 28px;
+}
+.site-page .page-cards a:hover {
+  border-color: #a876ff;
+  color: inherit;
+}
+.site-page .page-cards .copy {
+  font-size: 16px;
+  margin-top: 10px;
+}
+.site-page .source {
+  color: #e4ddee;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #863bff;
+}
+.site-page .lined {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.site-page .lined th,
+.site-page .lined td {
+  text-align: left;
+  padding: 20px 24px 20px 0;
+  color: #d6cde2;
+}
+.site-page .lined thead th {
+  font-weight: 500;
+  color: #bdb3cc;
+  padding: 0 24px 16px 0;
+}
+.site-page .lined tbody tr {
+  border-top: 1px solid rgba(201, 169, 255, 0.18);
+  vertical-align: top;
+}
+.site-page .lined tbody th {
+  font-weight: 600;
+  color: #fff;
+  width: 26%;
+}
+
 /* Layout, drawings and their animations */
 .site-page * {
   box-sizing: border-box;

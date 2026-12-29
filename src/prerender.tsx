@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
 import { services } from './data/services'
-import { pageMeta } from './site/pageMeta'
+import { GUIDES_CHECKED, pageMeta, type PageMeta } from './site/pageMeta'
 
 /** Public pages to write out as HTML. News articles are added by the build script. */
 export const paths = [
@@ -28,4 +28,10 @@ export function render(path: string): string {
       </StaticRouter>
     </StrictMode>,
   )
+}
+
+/** The day a guide was last checked, for the sitemap. */
+export function lastChecked(path: string): string | undefined {
+  const page = Object.values(pageMeta).find((p: PageMeta) => p.path === path)
+  return page?.kind === 'guide' ? GUIDES_CHECKED : undefined
 }

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { motion, type Variants, type Easing } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
+import { JsonLd } from '../site/JsonLd'
+import { breadcrumbSchema } from '../site/schema'
 import { builtNews, listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
 
 const EASE: Easing = [0.25, 0.1, 0.25, 1]
@@ -47,10 +49,11 @@ export default function Newsroom() {
   return (
     <div className="pt-14">
       <SEO
-        title="Newsroom | Announcements, Partnerships & Updates"
-        description="The latest from Ardorio, including new partnerships, products we've shipped, and company announcements."
+        title="Ardorio News, Partnerships and Launches"
+        description="The latest from Ardorio, including new partnerships, products that have gone live and company announcements."
         canonical="/newsroom"
       />
+      <JsonLd data={[breadcrumbSchema({ name: 'Newsroom', path: '/newsroom' })]} />
 
       {/* Header */}
       <div className="divider" />
