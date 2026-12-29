@@ -12,15 +12,15 @@ const fadeUp: Variants = {
 }
 
 const appCapabilities = [
-  'Personality assessment and archetypes',
-  'Career matches ranked by performance',
-  'Day-in-the-life simulations',
+  'Personality quiz',
+  'Careers ranked by how they did',
+  'A day in the job, simulated',
   'Degree recommendations',
 ]
 
 const crmCapabilities = [
-  'Leads and a full sales pipeline',
-  'Institutions, trials and invoices',
+  'Leads and sales',
+  'Schools, universities, trials and invoices',
   'Simulation and degree content',
   'Roles and permissions',
 ]
@@ -52,7 +52,7 @@ export default function PathIQProductMap() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-40px' }}
-        className="bg-cream-200 rounded-2xl p-8 flex flex-col"
+        className="bg-cream-200 rounded-2xl p-6 sm:p-8 flex flex-col"
       >
         <p className="label text-stone-500 mb-2">For students</p>
         <h3 className="font-serif text-2xl text-ink mb-6">The product</h3>
@@ -60,7 +60,7 @@ export default function PathIQProductMap() {
         {/* Abstract simulation UI */}
         <div className="rounded-xl border border-cream-300 bg-cream-100 p-4 mb-6">
           <div className="flex items-center justify-between mb-3">
-            <span className="label text-stone-500">Simulation · task 3 of 5</span>
+            <span className="label text-stone-500">Simulation, task 3 of 5</span>
             <span className="w-2 h-2 rounded-full bg-green-500" />
           </div>
           <div className="h-1 rounded-full bg-cream-300 overflow-hidden mb-4">
@@ -97,7 +97,7 @@ export default function PathIQProductMap() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-40px' }}
-        className="bg-cream-200 rounded-2xl p-8 flex flex-col"
+        className="bg-cream-200 rounded-2xl p-6 sm:p-8 flex flex-col"
       >
         <p className="label text-stone-500 mb-2">For the team</p>
         <h3 className="font-serif text-2xl text-ink mb-6">The internal CRM</h3>
@@ -111,7 +111,7 @@ export default function PathIQProductMap() {
               return (
                 <span key={s} className="flex items-center gap-1.5">
                   <span
-                    className={`px-2.5 py-1 rounded-full font-mono text-[11px] leading-none border ${
+                    className={`px-2.5 py-1 rounded-full text-sm leading-none border ${
                       won
                         ? 'bg-ink text-cream-100 border-ink'
                         : 'bg-cream-200 text-stone-600 border-cream-300'

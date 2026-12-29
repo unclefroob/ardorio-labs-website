@@ -15,7 +15,7 @@ interface FormData {
   type: string
 }
 
-const inquiryTypes = [
+const enquiryTypes = [
   { value: 'Book a call', label: 'Book a call' },
   { value: 'Custom software', label: 'Custom software' },
   { value: 'AI training', label: 'AI training' },
@@ -24,8 +24,49 @@ const inquiryTypes = [
   { value: 'other', label: 'Something else' },
 ]
 
-const inputClass =
-  'w-full px-0 py-3 bg-transparent border-b border-cream-300 text-ink text-sm placeholder-stone-400 focus:outline-none focus:border-stone-800 transition-colors'
+// Fields we need, in the order they appear, with what to say when one is missing.
+const required = [
+  ['name', 'Please tell us your name.'],
+  ['email', 'Please add your email so we can reply.'],
+  ['message', 'Please tell us a little about it. A couple of lines is plenty.'],
+] as const
+
+interface FieldProps {
+  name: keyof FormData
+  label: string
+  optional?: boolean
+  error?: string
+  /** Gets the props every control needs, so label, error and styling stay in step. */
+  children: (control: {
+    id: string
+    name: string
+    className: string
+    'aria-invalid'?: true
+    'aria-describedby'?: string
+  }) => React.ReactNode
+}
+
+function Field({ name, label, optional, error, children }: FieldProps) {
+  return (
+    <div>
+      <label className="field-label" htmlFor={name}>
+        {label} {optional && <span className="field-optional">(optional)</span>}
+      </label>
+      {children({
+        id: name,
+        name,
+        className: 'field',
+        'aria-invalid': error ? true : undefined,
+        'aria-describedby': error ? `${name}-error` : undefined,
+      })}
+      {error && (
+        <p id={`${name}-error`} className="field-error">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
 
 export default function Contact() {
   const [params] = useSearchParams()
@@ -49,12 +90,17 @@ export default function Contact() {
 
   const validate = (): boolean => {
     const next: Partial<FormData> = {}
-    if (!form.name.trim()) next.name = 'Required'
-    if (!form.email.trim()) next.email = 'Required'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Enter a valid email'
-    if (!form.message.trim()) next.message = 'Required'
+    for (const [name, message] of required) {
+      if (!form[name].trim()) next[name] = message
+    }
+    if (!next.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      next.email = 'That email doesn’t look right. It should be like you@company.com.'
+    }
     setErrors(next)
-    return Object.keys(next).length === 0
+    // Take people to the first field that needs them, which may be off screen on a phone.
+    const first = required.find(([name]) => next[name])
+    if (first) document.getElementById(first[0])?.focus()
+    return !first
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -121,7 +167,7 @@ export default function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="pt-8"
+                role="status"
               >
                 <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mb-6">
                   <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -138,111 +184,93 @@ export default function Contact() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8 pt-2">
-                {/* Row 1 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <label className="label block mb-2" htmlFor="name">
-                      Name <span className="text-red-400 normal-case not-italic" style={{ fontSize: '10px' }}>*</span>
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className={inputClass}
-                    />
-                    {errors.name && <p className="text-red-500 text-xs mt-1 font-mono">{errors.name}</p>}
-                  </div>
-                  <div>
-                    <label className="label block mb-2" htmlFor="email">
-                      Email <span className="text-red-400 normal-case not-italic" style={{ fontSize: '10px' }}>*</span>
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="you@company.com"
-                      className={inputClass}
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1 font-mono">{errors.email}</p>}
-                  </div>
+              <form onSubmit={handleSubmit} noValidate className="space-y-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                  <Field name="name" label="Name" error={errors.name}>
+                    {(control) => (
+                      <input
+                        {...control}
+                        type="text"
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                      />
+                    )}
+                  </Field>
+                  <Field name="email" label="Email" error={errors.email}>
+                    {(control) => (
+                      <input
+                        {...control}
+                        type="email"
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="you@company.com"
+                      />
+                    )}
+                  </Field>
+                  <Field name="company" label="Company" optional>
+                    {(control) => (
+                      <input
+                        {...control}
+                        type="text"
+                        autoComplete="organization"
+                        value={form.company}
+                        onChange={handleChange}
+                        placeholder="Your company"
+                      />
+                    )}
+                  </Field>
+                  <Field name="phone" label="Phone" optional>
+                    {(control) => (
+                      <input
+                        {...control}
+                        type="tel"
+                        autoComplete="tel"
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="Your phone number"
+                      />
+                    )}
+                  </Field>
                 </div>
 
-                {/* Row 2 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <label className="label block mb-2" htmlFor="company">Company</label>
-                    <input
-                      id="company"
-                      name="company"
-                      type="text"
-                      value={form.company}
-                      onChange={handleChange}
-                      placeholder="Your company"
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label className="label block mb-2" htmlFor="phone">Phone</label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="Your phone number"
-                      className={inputClass}
-                    />
-                  </div>
-                </div>
-
-                {/* Row 3 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <label className="label block mb-2" htmlFor="type">Inquiry type</label>
+                <Field name="type" label="What’s it about?" optional>
+                  {(control) => (
                     <select
-                      id="type"
-                      name="type"
+                      {...control}
+                      className="field field-select"
                       value={form.type}
                       onChange={handleChange}
-                      className={`${inputClass} appearance-none cursor-pointer`}
                     >
-                      <option value="">Select...</option>
-                      {inquiryTypes.map((t) => (
+                      <option value="">Choose one</option>
+                      {enquiryTypes.map((t) => (
                         <option key={t.value} value={t.value}>{t.label}</option>
                       ))}
                     </select>
-                  </div>
-                </div>
+                  )}
+                </Field>
 
-                {/* Message */}
-                <div>
-                  <label className="label block mb-2" htmlFor="message">
-                    Message <span className="text-red-400 normal-case not-italic" style={{ fontSize: '10px' }}>*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="What are you working on?"
-                    className={`${inputClass} resize-none`}
-                  />
-                  {errors.message && <p className="text-red-500 text-xs mt-1 font-mono">{errors.message}</p>}
-                </div>
+                <Field name="message" label="Message" error={errors.message}>
+                  {(control) => (
+                    <textarea
+                      {...control}
+                      rows={5}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="What are you working on?"
+                    />
+                  )}
+                </Field>
 
                 {state === 'error' && (
-                  <p className="text-red-500 text-sm font-mono">
-                    Something went wrong. Email us directly at{' '}
+                  <p role="alert" className="field-error">
+                    Your message didn’t send. Try again, or email us at{' '}
                     <a href="mailto:hello@ardorio.co" className="underline">
                       hello@ardorio.co
                     </a>
+                    .
                   </p>
                 )}
 

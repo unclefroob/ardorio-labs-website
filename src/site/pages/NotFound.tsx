@@ -1,9 +1,10 @@
 import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
 import { Actions, Button, Hero } from '../components'
 
 export default function NotFound() {
   return (
-    <div className="site-page">
+    <div className="site-page not-found">
       <Helmet>
         <title>Page not found | Ardorio</title>
         <meta name="robots" content="noindex" />
@@ -18,6 +19,10 @@ export default function NotFound() {
             Read our guides
           </Button>
         </Actions>
+        <p className="hero-note">
+          Looking for your project? <Link to="/login">Sign in to the client portal</Link>, or check
+          the link we sent you.
+        </p>
       </Hero>
     </div>
   )

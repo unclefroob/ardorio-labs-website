@@ -11,32 +11,29 @@ import PathIQApproach from '../../components/PathIQApproach'
 
 const scope = [
   'Product strategy and roadmap',
-  'End-to-end platform engineering',
-  'Student-facing application',
+  'Design and engineering of the whole platform',
+  'The app students use',
   'Internal CRM and sales pipeline',
-  'Institution management portal',
-  'AI-powered simulation scoring',
+  'A portal for managing schools and universities',
+  'AI marking for simulations',
   'Personality and career matching',
   'Billing, payments, and communications',
-  'Multi-institution deployment',
-  'Go-to-market strategy and launch',
+  'Setup for each school and university',
+  'Launch planning and launch',
 ]
 
 const productFeatures = [
   {
-    index: '01',
     title: 'A profile that actually fits',
-    body: `Most career tools ask what students want. PathIQ finds out what they're actually like. The personality assessment covers working style, motivation, social preferences, and learning approach, and returns a primary archetype (Analyst, Builder, Creator, Organiser, Communicator, Supporter, Leader, Explorer, Innovator, Strategist, Technician, or Advisor) alongside a secondary where the picture warrants it. Students leave with a starting point that reflects who they are, not what they hoped to hear.`,
+    body: `Most career tools ask students what they want. PathIQ’s quiz looks at how they like to work and learn, what motivates them and how they are around people. It gives each student a main type, and sometimes a second one, from a list of twelve that includes Analyst, Builder, Creator, Organiser, Communicator, Supporter, Leader, Explorer, Innovator, Strategist, Technician and Advisor.`,
   },
   {
-    index: '02',
-    title: 'Careers matched to performance, not preference',
-    body: `Interest alone is a weak signal. PathIQ ranks career matches using both personality fit and how a student actually performed in simulations, so the list reflects where they're likely to thrive, not just what sounded appealing on paper. The more a student explores, the sharper their results become.`,
+    title: 'Careers matched to how they did',
+    body: `Liking the sound of a job doesn’t tell you much. PathIQ ranks careers by personality and by how the student did in the simulations, and the list gets more accurate the more they try.`,
   },
   {
-    index: '03',
-    title: 'Degree recommendations that close the loop',
-    body: `Career matches connect directly to degree programmes ranked by relevance to the student's results. Schools and universities scope the catalogue to their own offerings, so students see pathways that are real and available to them. For universities, it's a way to connect prospective students to the programmes they're genuinely a good fit for, before they've even applied.`,
+    title: 'Degrees they can actually apply for',
+    body: `Each career links to degrees, ranked by how well they suit the student’s results. Schools and universities choose which degrees appear, so students only see ones open to them. Universities get to meet students who suit their courses before they’ve applied.`,
   },
 ]
 
@@ -75,7 +72,7 @@ export default function PathIQCaseStudy() {
           <div className="lg:col-span-7">
             <div className="flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 rounded-full bg-green-500" />
-              <span className="label">Live · pathiq.com.au</span>
+              <span className="label">Live at pathiq.com.au</span>
             </div>
             <h1 className="font-serif text-5xl sm:text-6xl text-ink leading-tight">
               PathIQ
@@ -86,7 +83,7 @@ export default function PathIQCaseStudy() {
           </div>
           <div className="lg:col-span-5 flex flex-col gap-4">
             <p className="text-stone-600 leading-relaxed">
-              A founder came to us with an idea. We turned it into PathIQ: a live product students step inside to test-drive careers, backed by an internal CRM the team uses to run the platform and their sales.
+              A founder came to us with an idea. We turned it into PathIQ, where students try careers out before choosing one, and made the CRM the team uses to run the platform and their sales.
             </p>
             <a
               href="https://pathiq.com.au"
@@ -111,7 +108,7 @@ export default function PathIQCaseStudy() {
             <em>two products.</em>
           </h2>
           <p className="text-stone-600 leading-relaxed lg:col-span-6">
-            A founder came to us with an idea. We built the product students use, and the internal CRM the team runs it on, from content and institutions through to the sales pipeline.
+            A founder came to us with an idea. We built the product students use, and the internal CRM the team runs it on, which covers content, schools and universities, and sales.
           </p>
         </div>
         <PathIQProductMap />
@@ -127,7 +124,7 @@ export default function PathIQCaseStudy() {
             <em>got here.</em>
           </h2>
           <p className="text-stone-600 leading-relaxed lg:col-span-6">
-            A founder's idea only becomes a product through a run of decisions. These were the calls that shaped PathIQ, each one a step off the more obvious path.
+            Getting from an idea to a product takes a lot of decisions. These are the four that shaped PathIQ, and what most people would have done instead.
           </p>
         </div>
         <PathIQApproach />
@@ -146,7 +143,7 @@ export default function PathIQCaseStudy() {
             </h2>
           </div>
           <p className="text-stone-600 leading-relaxed lg:col-span-6">
-            Students don't read about a career, they spend a day inside it. The same platform serves three markets, each with its own catalogue and configuration.
+            Students spend a day in the job instead of reading about it. One platform serves students, schools and universities, each with their own careers, degrees and settings.
           </p>
         </div>
         <PathIQMarkets />
@@ -164,7 +161,7 @@ export default function PathIQCaseStudy() {
               <em>to a clear path forward.</em>
             </h2>
             <p className="text-stone-600 leading-relaxed lg:col-span-6">
-              PathIQ connects the dots between who a student is, which careers suit them, and which degree gets them there, all in one place, grounded in how they actually perform.
+              PathIQ shows students which careers suit them and which degree gets them there, based on how they did when they tried the work.
             </p>
           </div>
         </div>
@@ -172,7 +169,7 @@ export default function PathIQCaseStudy() {
         <div>
           {productFeatures.map((item, i) => (
             <motion.div
-              key={item.index}
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
@@ -180,7 +177,6 @@ export default function PathIQCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -196,14 +192,14 @@ export default function PathIQCaseStudy() {
       {/* AI section */}
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="mb-12">
-          <p className="label mb-4">The scoring engine</p>
+          <p className="label mb-4">How marking works</p>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <h2 className="font-serif text-3xl text-ink lg:col-span-5">
-              Inside a single<br />
-              <em>evaluation.</em>
+              What happens to<br />
+              <em>one answer.</em>
             </h2>
             <p className="text-stone-600 leading-relaxed lg:col-span-6">
-              The AI-and-rules split is decided the moment a response comes in. Open-ended answers go to Claude, marked against the rubric; structured answers are scored by rules. Here is the full run, from submission to feedback.
+              Written answers go to Claude, which marks them against the school’s or university’s own standard. Answers with a right or wrong, like multiple choice, are scored by fixed rules.
             </p>
           </div>
         </div>
@@ -213,22 +209,22 @@ export default function PathIQCaseStudy() {
         {/* The rubric */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-5">
-            <p className="label mb-3">The rubric</p>
+            <p className="label mb-3">The marking guide</p>
             <h3 className="font-serif text-2xl text-ink leading-tight">
-              The institution's<br />
-              <em>definition of good.</em>
+              The school decides<br />
+              <em>what good looks like.</em>
             </h3>
           </div>
           <div className="lg:col-span-7">
             <p className="text-stone-600 leading-relaxed text-sm mb-6">
-              A rubric is how a school or university defines a strong answer. Staff write it in the CRM, no deploy required. At evaluation time it is injected into the prompt alongside the task and scenario, so Claude marks every student against the same standard rather than an opinion of the moment.
+              Staff at the school or university write down what a strong answer looks like, and can change it whenever they like without asking us. Claude reads that guide with the task and the scenario, so every student is marked against the same standard.
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs font-mono text-stone-600">
-              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Written in the CRM</span>
+              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Staff write the guide</span>
               <span className="text-cream-400 text-center sm:px-1" aria-hidden>→</span>
-              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Injected into the prompt</span>
+              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Claude reads it with the task</span>
               <span className="text-cream-400 text-center sm:px-1" aria-hidden>→</span>
-              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Claude marks against it</span>
+              <span className="px-3 py-2 rounded-lg bg-cream-200 text-center">Every answer is marked against it</span>
             </div>
           </div>
         </div>
@@ -243,7 +239,7 @@ export default function PathIQCaseStudy() {
             <p className="label mb-4">Scope</p>
             <h2 className="font-serif text-3xl text-ink">Everything,<br /><em>end to end.</em></h2>
             <p className="text-stone-500 text-sm mt-4 leading-relaxed">
-              Two products, three markets. One team that owned all of it.
+              Two products for three kinds of customer, made by one team.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -274,21 +270,21 @@ export default function PathIQCaseStudy() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="font-serif text-3xl text-ink mb-5">
-                Not a quiz.<br />A day on the job.
+                Spend a day<br />on the job.
               </h2>
               <p className="text-stone-600 leading-relaxed text-sm mb-5">
-                Each simulation drops a student into a real scenario, like a hospital emergency, a design brief, a marketing crisis, or a legal case. They make decisions, weigh trade-offs, write responses, and work through the kind of tasks that actually define the job.
+                Each simulation puts a student in a realistic situation, like a hospital emergency, a design brief, a marketing crisis or a legal case. They make decisions, write responses and do the kind of tasks the job is made of.
               </p>
               <p className="text-stone-600 leading-relaxed text-sm">
-                When they finish, they find out how they actually performed, not how they thought they would. That gap is what makes PathIQ useful. It replaces guesswork about future careers with evidence.
+                When they finish, they find out how they did, which is often different from what they expected. That gives them something better than a guess when they choose what to study.
               </p>
             </div>
             <div className="space-y-4">
               {[
                 { step: '01', label: 'Personality assessment', detail: 'Understand your strengths and working style' },
-                { step: '02', label: 'Career matches', detail: 'Ranked by fit, not just what you said you liked' },
+                { step: '02', label: 'Career matches', detail: 'Ranked by how well they suit you' },
                 { step: '03', label: 'Choose a simulation', detail: 'Experience the job before you commit to it' },
-                { step: '04', label: 'AI evaluation', detail: 'Personalised feedback within seconds of finishing' },
+                { step: '04', label: 'Feedback', detail: 'Personal feedback within seconds of finishing' },
                 { step: '05', label: 'Results and degrees', detail: 'Matched degree programmes based on how you performed' },
               ].map((row) => (
                 <div key={row.step} className="flex items-start gap-4 p-4 bg-cream-100/70 rounded-xl">

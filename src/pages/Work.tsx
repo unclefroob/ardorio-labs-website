@@ -35,20 +35,20 @@ const projects: Project[] = [
     name: 'PathIQ',
     site: 'pathiq.com.au',
     tagline:
-      'An AI career-discovery platform where students test-drive real careers through simulations. We built the product and the internal CRM the team runs it on.',
+      'Students try out real careers in simulations before they choose what to study. We made the platform, and the CRM the PathIQ team runs it on.',
     outcome:
-      'AI does work that would otherwise need a team of career advisors, matching students to real-world career paths in seconds.',
-    tags: ['AI product', 'Full-stack', 'Internal CRM'],
+      'Students get feedback in seconds and careers matched to how they did, which would otherwise take a team of career advisers.',
+    tags: ['AI product', 'Web app', 'Internal CRM'],
   },
   {
     slug: 'rosterio',
     name: 'Rosterio',
     site: 'rosterio.app',
     tagline:
-      'Our own workforce platform for shift-based businesses, with constraint-aware auto-fill scheduling, an award engine that applies each customer\'s compliance rules, GPS attendance, and native mobile apps.',
+      'Our own rostering software for businesses that run on shifts, with Magic Fill for empty shifts, checks against the award rules each business sets, GPS clock-in, and iPhone and Android apps.',
     outcome:
-      'Constraint-aware auto-fill builds compliant rosters automatically, replacing the hours managers used to spend piecing them together by hand.',
-    tags: ['Full-stack', 'iOS & Android', 'Scheduling engine'],
+      'Magic Fill does the first pass of the roster and flags what breaks your rules, so managers aren’t piecing it together by hand.',
+    tags: ['Web app', 'iPhone and Android', 'Rostering'],
   },
 ]
 
@@ -83,7 +83,7 @@ export default function Work() {
           </div>
           <div className="lg:col-span-5">
             <p className="text-stone-600 leading-relaxed">
-              We build products that cut the manual work out of a business and put AI on the parts that used to take hours. Zero to live, and we stay close to every client afterwards. More case studies from enterprise and AI engagements are coming.
+              We make software that takes the manual work out of a business, with AI on the parts that used to take hours. We go from the first idea to launch and stay on afterwards. More case studies are coming, from larger companies and AI projects.
             </p>
           </div>
         </div>
@@ -106,15 +106,15 @@ export default function Work() {
             >
               <div className="flex items-center gap-2.5 mb-5">
                 <span className="w-2 h-2 rounded-full bg-green-500" />
-                <span className="label">Live · {p.site}</span>
+                <span className="label">Live at {p.site}</span>
               </div>
               <h2 className="font-serif text-3xl text-ink mb-3">{p.name}</h2>
               <div className="flex-1">
                 <p className="text-stone-600 leading-relaxed text-sm mb-6">{p.tagline}</p>
                 <div className="mb-6 pt-5 border-t border-cream-300">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Gauge size={13} className="text-[color:var(--brand-text)]" />
-                    <span className="label text-stone-500">Efficiency</span>
+                    <Gauge size={16} className="text-[color:var(--brand-text)]" />
+                    <span className="label text-stone-500">What it saves</span>
                   </div>
                   <p className="text-stone-700 text-sm leading-relaxed">{p.outcome}</p>
                   {p.stat && (
@@ -190,7 +190,7 @@ export default function Work() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <p className="label mb-2">More case studies</p>
-            <p className="text-stone-600 text-sm">Enterprise and AI engagements are coming soon.</p>
+            <p className="text-stone-600 text-sm">Work with larger companies and AI projects, coming soon.</p>
           </div>
           <Link to="/contact" className="btn-primary shrink-0">
             Work with us

@@ -40,7 +40,7 @@ export default function SiteFooter() {
   return (
     <footer className="site-page site-footer">
       <div className="wrap">
-        <div className="cols-4">
+        <div className="cols-4 site-footer-columns">
           <div className="stack">
             <div className="wordmark">
               <Logo size={26} />

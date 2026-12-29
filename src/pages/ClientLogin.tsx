@@ -37,7 +37,7 @@ export default function ClientLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-cream-100 flex flex-col items-center justify-center px-6">
+    <main className="min-h-screen bg-cream-100 flex flex-col items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-2 mb-10">
           <Logo size={20} />
@@ -45,41 +45,44 @@ export default function ClientLogin() {
         </div>
 
         <h1 className="font-serif text-3xl text-ink mb-1">Client portal</h1>
-        <p className="text-stone-500 text-sm mb-8">Sign in to view your project dashboard.</p>
+        <p className="text-stone-600 mb-8">Sign in to view your project dashboard.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="label block mb-1.5">Username</label>
+            <label htmlFor="username" className="label block mb-1.5">Username</label>
             <input
+              id="username"
               type="text"
+              autoCapitalize="none"
               required
               value={username}
               onChange={e => setUsername(e.target.value)}
-              className="w-full bg-cream-200 border border-cream-300 rounded-xl px-4 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-400 transition-colors"
+              className="w-full bg-cream-200 border border-cream-300 rounded-xl px-4 py-2.5 text-base text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-800 transition-colors"
               placeholder="username"
               autoComplete="username"
             />
           </div>
           <div>
-            <label className="label block mb-1.5">Password</label>
+            <label htmlFor="password" className="label block mb-1.5">Password</label>
             <input
+              id="password"
               type="password"
               required
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="w-full bg-cream-200 border border-cream-300 rounded-xl px-4 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-400 transition-colors"
+              className="w-full bg-cream-200 border border-cream-300 rounded-xl px-4 py-2.5 text-base text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-800 transition-colors"
               placeholder="••••••••"
               autoComplete="current-password"
             />
           </div>
 
-          {error && <p className="font-mono text-xs text-red-500">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
 
           <button type="submit" disabled={loading} className="btn-primary w-full justify-center disabled:opacity-50">
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   )
 }
