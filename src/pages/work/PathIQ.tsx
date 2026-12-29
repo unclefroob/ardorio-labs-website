@@ -177,7 +177,7 @@ export default function PathIQCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: '#863BFF' }}>{item.index}</span>
+                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -289,7 +289,7 @@ export default function PathIQCaseStudy() {
                 { step: '05', label: 'Results and degrees', detail: 'Matched degree programmes based on how you performed' },
               ].map((row) => (
                 <div key={row.step} className="flex items-start gap-4 p-4 bg-cream-100/70 rounded-xl">
-                  <span className="label shrink-0 pt-0.5" style={{ color: '#863BFF' }}>{row.step}</span>
+                  <span className="label shrink-0 pt-0.5" style={{ color: 'var(--brand-text)' }}>{row.step}</span>
                   <div>
                     <p className="text-sm font-medium text-ink">{row.label}</p>
                     <p className="text-xs text-stone-500 mt-0.5">{row.detail}</p>
@@ -344,7 +344,7 @@ export default function PathIQCaseStudy() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-2xl text-ink">Got something to build?</h2>
-            <p className="text-stone-600 mt-1 text-sm">We respond within 24 hours.</p>
+            <p className="text-stone-600 mt-1 text-sm">Tell us who it's for and what it should do.</p>
           </div>
           <Link to="/contact" className="btn-primary shrink-0">
             Get in touch

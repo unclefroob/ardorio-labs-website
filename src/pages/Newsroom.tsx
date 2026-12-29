@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, type Variants, type Easing } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
+import { builtNews, listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
 
 const EASE: Easing = [0.25, 0.1, 0.25, 1]
 
@@ -26,14 +26,15 @@ const categoryColour: Record<NewsCategory, string> = {
 
 export default function Newsroom() {
   const [active, setActive] = useState<NewsCategory | 'All'>('All')
-  const [items, setItems] = useState<NewsItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const [items, setItems] = useState<NewsItem[]>(() => builtNews() ?? [])
+  const [loading, setLoading] = useState(() => !builtNews())
   const [error, setError] = useState('')
 
   useEffect(() => {
     listNews()
       .then(setItems)
-      .catch(e => setError(e instanceof Error ? e.message : 'Failed to load'))
+      // News built into the page is still good if the live list can't be reached.
+      .catch(e => { if (!builtNews()) setError(e instanceof Error ? e.message : 'Failed to load') })
       .finally(() => setLoading(false))
   }, [])
 

@@ -110,7 +110,7 @@ export default function Work() {
                 <p className="text-stone-600 leading-relaxed text-sm mb-6">{p.tagline}</p>
                 <div className="mb-6 pt-5 border-t border-cream-300">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Gauge size={13} className="text-[#863BFF]" />
+                    <Gauge size={13} className="text-[color:var(--brand-text)]" />
                     <span className="label text-stone-500">Efficiency</span>
                   </div>
                   <p className="text-stone-700 text-sm leading-relaxed">{p.outcome}</p>

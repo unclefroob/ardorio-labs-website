@@ -57,6 +57,14 @@ export function listNews(opts: { all?: boolean } = {}): Promise<NewsItem[]> {
   return import.meta.env.DEV ? req.catch(() => DEV_SEED) : req
 }
 
+/**
+ * News baked into a page when the site was built, so the text is in the HTML.
+ * Undefined on pages that weren't built with it; the live list always follows.
+ */
+export function builtNews(): NewsItem[] | undefined {
+  return (globalThis as { __ARDORIO_NEWS__?: NewsItem[] }).__ARDORIO_NEWS__
+}
+
 export function getNews(slug: string): Promise<NewsItem> {
   const req = apiFetch<NewsItem>(`/news/${slug}`)
   if (!import.meta.env.DEV) return req
@@ -91,5 +99,7 @@ export function formatDate(iso: string): string {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    // Dates are stored as plain days, so read them as such in every timezone.
+    timeZone: 'UTC',
   })
 }

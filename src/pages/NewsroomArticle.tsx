@@ -3,7 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
+import { builtNews, listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
 import { renderMarkdown } from '../lib/markdown'
 
 const categoryColour: Record<NewsCategory, string> = {
@@ -14,13 +14,14 @@ const categoryColour: Record<NewsCategory, string> = {
 
 export default function NewsroomArticle() {
   const { slug } = useParams<{ slug: string }>()
-  const [items, setItems] = useState<NewsItem[] | null>(null)
+  const [items, setItems] = useState<NewsItem[] | null>(() => builtNews() ?? null)
   const [error, setError] = useState('')
 
   useEffect(() => {
     listNews()
       .then(setItems)
-      .catch(e => setError(e instanceof Error ? e.message : 'Failed to load'))
+      // News built into the page is still good if the live list can't be reached.
+      .catch(e => { if (!builtNews()) setError(e instanceof Error ? e.message : 'Failed to load') })
   }, [])
 
   if (error) {

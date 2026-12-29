@@ -4,27 +4,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['Bodoni Moda', 'Georgia', 'serif'],
+        serif: ['var(--font-display)'],
         sans: ['DM Sans', 'system-ui', 'sans-serif'],
         mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
+      // Defaults live in index.css. The public site swaps them for its dark palette (site.css).
       colors: {
         cream: {
-          50: '#FDFCF9',
-          100: '#F8F5F0',
-          200: '#F0EDE7',
-          300: '#E5E1D9',
-          400: '#D5D0C7',
+          50: 'rgb(var(--cream-50) / <alpha-value>)',
+          100: 'rgb(var(--cream-100) / <alpha-value>)',
+          200: 'rgb(var(--cream-200) / <alpha-value>)',
+          300: 'rgb(var(--cream-300) / <alpha-value>)',
+          400: 'rgb(var(--cream-400) / <alpha-value>)',
         },
         stone: {
-          950: '#1C1917',
-          900: '#292524',
-          800: '#44403C',
-          600: '#78716C',
-          400: '#A8A29E',
-          300: '#D6D3D1',
+          950: 'rgb(var(--stone-950) / <alpha-value>)',
+          900: 'rgb(var(--stone-900) / <alpha-value>)',
+          800: 'rgb(var(--stone-800) / <alpha-value>)',
+          700: 'rgb(var(--stone-700) / <alpha-value>)',
+          600: 'rgb(var(--stone-600) / <alpha-value>)',
+          500: 'rgb(var(--stone-500) / <alpha-value>)',
+          400: 'rgb(var(--stone-400) / <alpha-value>)',
+          300: 'rgb(var(--stone-300) / <alpha-value>)',
         },
-        ink: '#1C1917',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
       },
     },
   },

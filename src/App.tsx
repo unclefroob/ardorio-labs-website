@@ -1,45 +1,52 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import Home from './pages/Home'
+import SiteLayout from './site/SiteLayout'
+import ScrollManager from './site/ScrollManager'
+import Home from './site/pages/Home'
+import Rosterio from './site/pages/Rosterio'
+import PathIQ from './site/pages/PathIQ'
+import AdvantaHR from './site/pages/AdvantaHR'
+import CustomCRM from './site/pages/CustomCRM'
+import AITraining from './site/pages/AITraining'
+import AppIdea from './site/pages/AppIdea'
+import PeopleAtWork from './site/pages/PeopleAtWork'
+import CustomVsOffTheShelf from './site/pages/CustomVsOffTheShelf'
 import ArdorioAI from './pages/ArdorioAI'
-import AINativeCRM from './pages/AINativeCRM'
 import Services from './pages/Services'
 import ServiceDetail from './pages/ServiceDetail'
 import Work from './pages/Work'
 import Contact from './pages/Contact'
 import PathIQCaseStudy from './pages/work/PathIQ'
 import RosterioCaseStudy from './pages/work/Rosterio'
-import Rosterio from './pages/Rosterio'
 import Newsroom from './pages/Newsroom'
 import NewsroomArticle from './pages/NewsroomArticle'
 import ClientDashboard from './pages/ClientDashboard'
-import AdminLogin from './pages/admin/AdminLogin'
-import AdminIndex from './pages/admin/AdminIndex'
-import AdminClient from './pages/admin/AdminClient'
-import AdminClientNew from './pages/admin/AdminClientNew'
-import AdminUsers from './pages/admin/AdminUsers'
-import AdminStaff from './pages/admin/AdminStaff'
-import AdminSettings from './pages/admin/AdminSettings'
-import AdminClients from './pages/admin/AdminClients'
 import { salesInvoicePath } from './lib/invoiceRedirect'
 import PublicInvoice from './pages/PublicInvoice'
-import AdminNewsroom from './pages/admin/AdminNewsroom'
-import AdminNewsroomEdit from './pages/admin/AdminNewsroomEdit'
-import AcceptInvite from './pages/admin/AcceptInvite'
-import AdminAssistantOverview from './pages/admin/assistant/Overview'
-import AdminAssistantWiki from './pages/admin/assistant/Wiki'
-import AdminAssistantOnboarding from './pages/admin/assistant/Onboarding'
-import AdminAssistantContent from './pages/admin/assistant/Content'
-import AdminAssistantUsage from './pages/admin/assistant/Usage'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import { AuthProvider } from './context/AuthContext'
 import { ClientAuthProvider } from './context/ClientAuthContext'
 import ClientLogin from './pages/ClientLogin'
 import ClientPortal from './pages/ClientPortal'
 
+// Signed-in areas load on demand so public visitors never download them.
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
+const AdminIndex = lazy(() => import('./pages/admin/AdminIndex'))
+const AdminClient = lazy(() => import('./pages/admin/AdminClient'))
+const AdminClientNew = lazy(() => import('./pages/admin/AdminClientNew'))
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'))
+const AdminStaff = lazy(() => import('./pages/admin/AdminStaff'))
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
+const AdminClients = lazy(() => import('./pages/admin/AdminClients'))
+const AdminNewsroom = lazy(() => import('./pages/admin/AdminNewsroom'))
+const AdminNewsroomEdit = lazy(() => import('./pages/admin/AdminNewsroomEdit'))
+const AcceptInvite = lazy(() => import('./pages/admin/AcceptInvite'))
+const AdminAssistantOverview = lazy(() => import('./pages/admin/assistant/Overview'))
+const AdminAssistantWiki = lazy(() => import('./pages/admin/assistant/Wiki'))
+const AdminAssistantOnboarding = lazy(() => import('./pages/admin/assistant/Onboarding'))
+const AdminAssistantContent = lazy(() => import('./pages/admin/assistant/Content'))
+const AdminAssistantUsage = lazy(() => import('./pages/admin/assistant/Usage'))
 const SalesApp = lazy(() => import('./sales'))
 
 // index.html ships build-time SEO defaults so non-JS crawlers (social scrapers,
@@ -106,13 +113,25 @@ function LegacyInvoiceRedirect() {
   return <Navigate to={salesInvoicePath(pathname, search, hash)} replace />
 }
 
-function App() {
+// Client dashboards share the /:slug pattern, so anything one segment deep that
+// isn't one of our own pages is a client's.
+const PUBLIC_PAGES = ['', 'ardorio-ai', 'ai-native-crm', 'rosterio', 'pathiq', 'advanta-hr', 'services', 'work', 'contact', 'newsroom']
+
+function isClientDashboard(pathname: string) {
+  const [first, ...rest] = pathname.replace(/^\/|\/$/g, '').split('/')
+  return rest.length === 0 && !PUBLIC_PAGES.includes(first)
+}
+
+/** Every route, without a router, so the build can render pages to HTML. */
+export function AppRoutes() {
+  const { pathname } = useLocation()
   return (
     <HelmetProvider>
     <AuthProvider>
     <ClientAuthProvider>
-    <BrowserRouter>
       <SeoHeadCleanup />
+      <ScrollManager />
+      <Suspense fallback={<div className="min-h-screen" />}>
       <Routes>
         {/* Admin routes — no Navbar/Footer */}
         <Route path="/admin/login" element={<AdminLogin />} />
@@ -164,14 +183,18 @@ function App() {
 
         {/* Public routes */}
         <Route path="/*" element={
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-1">
+          <SiteLayout light={isClientDashboard(pathname)}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/ardorio-ai" element={<ArdorioAI />} />
-                <Route path="/ai-native-crm" element={<AINativeCRM />} />
+                <Route path="/ai-native-crm" element={<CustomCRM />} />
                 <Route path="/rosterio" element={<Rosterio />} />
+                <Route path="/pathiq" element={<PathIQ />} />
+                <Route path="/advanta-hr" element={<AdvantaHR />} />
+                <Route path="/advanta-hr/people-at-work-survey-replacement" element={<PeopleAtWork />} />
+                <Route path="/guides/custom-software-vs-off-the-shelf" element={<CustomVsOffTheShelf />} />
+                <Route path="/services/training" element={<AITraining />} />
+                <Route path="/services/mvp" element={<AppIdea />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:slug" element={<ServiceDetail />} />
                 <Route path="/work" element={<Work />} />
@@ -182,15 +205,21 @@ function App() {
                 <Route path="/newsroom/:slug" element={<NewsroomArticle />} />
                 <Route path="/:slug" element={<ClientDashboard />} />
               </Routes>
-            </main>
-            <Footer />
-          </div>
+          </SiteLayout>
         } />
       </Routes>
-    </BrowserRouter>
+      </Suspense>
     </ClientAuthProvider>
     </AuthProvider>
     </HelmetProvider>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
 

@@ -196,7 +196,7 @@ export default function ArdorioAI() {
                 variants={fadeUp}
                 className="bg-cream-200 rounded-2xl p-7 flex flex-col"
               >
-                <span className="w-11 h-11 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-center text-[#863BFF] shadow-[0_0_20px_rgba(134,59,255,0.16)] mb-6">
+                <span className="w-11 h-11 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-center text-[color:var(--brand-text)] shadow-[0_0_20px_rgba(134,59,255,0.16)] mb-6">
                   <Icon size={20} strokeWidth={1.75} />
                 </span>
                 <h3 className="font-serif text-xl text-ink mb-2">{c.title}</h3>
@@ -231,7 +231,7 @@ export default function ArdorioAI() {
                   <span className="font-mono text-xs text-stone-400">
                     0{i + 1}
                   </span>
-                  <span className="text-[#863BFF]">
+                  <span className="text-[color:var(--brand-text)]">
                     <Icon size={18} strokeWidth={1.75} />
                   </span>
                 </div>
