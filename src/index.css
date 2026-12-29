@@ -3,6 +3,25 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --cream-50: 253 252 249;
+    --cream-100: 248 245 240;
+    --cream-200: 240 237 231;
+    --cream-300: 229 225 217;
+    --cream-400: 213 208 199;
+    --stone-300: 214 211 209;
+    --stone-400: 168 162 158;
+    --stone-500: 120 113 108;
+    --stone-600: 120 113 108;
+    --stone-700: 68 64 60;
+    --stone-800: 68 64 60;
+    --stone-900: 41 37 36;
+    --stone-950: 28 25 23;
+    --ink: 28 25 23;
+    --brand-text: #863BFF;
+    --font-display: 'Bodoni Moda', Georgia, serif;
+  }
+
   html {
     scroll-behavior: smooth;
   }

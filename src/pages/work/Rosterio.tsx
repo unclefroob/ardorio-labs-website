@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 import SEO from '../../components/SEO'
+import { JsonLd } from '../../site/JsonLd'
+import { breadcrumbSchema } from '../../site/schema'
 
 const scope = [
   'Product strategy and positioning',
@@ -67,11 +69,12 @@ export default function RosterioCaseStudy() {
   return (
     <div className="pt-14">
       <SEO
-        title="Rosterio | Workforce Management Platform Case Study"
-        description="How Ardorio built Rosterio, its own full-stack workforce operating system for shift-based businesses, from scheduling and auto-fill to GPS attendance and payroll export."
+        title="How We Built Rosterio Rostering Software"
+        description="How Ardorio made Rosterio, its own rostering software for shift-based businesses, from scheduling and auto-fill to GPS clock-in and payroll export."
         canonical="/work/rosterio"
         type="article"
       />
+      <JsonLd data={[breadcrumbSchema({ name: 'Rosterio', path: '/work/rosterio' })]} />
       <div className="divider" />
 
       {/* Back */}
@@ -130,7 +133,7 @@ export default function RosterioCaseStudy() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {outcomes.map((stat) => (
             <div key={stat.label} className="p-6 bg-cream-200 rounded-2xl">
-              <div className="font-serif text-2xl" style={{ color: '#863BFF' }}>{stat.value}</div>
+              <div className="font-serif text-2xl" style={{ color: 'var(--brand-text)' }}>{stat.value}</div>
               <div className="label mt-1">{stat.label}</div>
             </div>
           ))}
@@ -191,7 +194,7 @@ export default function RosterioCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: '#863BFF' }}>{item.index}</span>
+                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -230,7 +233,7 @@ export default function RosterioCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: '#863BFF' }}>{item.index}</span>
+                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -299,7 +302,7 @@ export default function RosterioCaseStudy() {
                 { step: '05', label: 'Export to payroll', detail: 'Approved timesheets export as CSV to any provider' },
               ].map((row) => (
                 <div key={row.step} className="flex items-start gap-4 p-4 bg-cream-100/70 rounded-xl">
-                  <span className="label shrink-0 pt-0.5" style={{ color: '#863BFF' }}>{row.step}</span>
+                  <span className="label shrink-0 pt-0.5" style={{ color: 'var(--brand-text)' }}>{row.step}</span>
                   <div>
                     <p className="text-sm font-medium text-ink">{row.label}</p>
                     <p className="text-xs text-stone-500 mt-0.5">{row.detail}</p>

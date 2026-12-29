@@ -3,7 +3,9 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
+import { JsonLd } from '../site/JsonLd'
+import { articleSchema, breadcrumbSchema } from '../site/schema'
+import { builtNews, listNews, formatDate, type NewsCategory, type NewsItem } from '../data/newsroom'
 import { renderMarkdown } from '../lib/markdown'
 
 const categoryColour: Record<NewsCategory, string> = {
@@ -14,13 +16,14 @@ const categoryColour: Record<NewsCategory, string> = {
 
 export default function NewsroomArticle() {
   const { slug } = useParams<{ slug: string }>()
-  const [items, setItems] = useState<NewsItem[] | null>(null)
+  const [items, setItems] = useState<NewsItem[] | null>(() => builtNews() ?? null)
   const [error, setError] = useState('')
 
   useEffect(() => {
     listNews()
       .then(setItems)
-      .catch(e => setError(e instanceof Error ? e.message : 'Failed to load'))
+      // News built into the page is still good if the live list can't be reached.
+      .catch(e => { if (!builtNews()) setError(e instanceof Error ? e.message : 'Failed to load') })
   }, [])
 
   if (error) {
@@ -56,6 +59,20 @@ export default function NewsroomArticle() {
         canonical={`/newsroom/${item.slug}`}
         ogImage={item.image || undefined}
         type="article"
+      />
+      <JsonLd
+        data={[
+          breadcrumbSchema({ name: item.title, path: `/newsroom/${item.slug}` }),
+          articleSchema({
+            type: 'NewsArticle',
+            headline: item.title,
+            description: item.excerpt,
+            path: `/newsroom/${item.slug}`,
+            published: item.date,
+            modified: item.updatedAt,
+            image: item.image,
+          }),
+        ]}
       />
 
       <div className="divider" />

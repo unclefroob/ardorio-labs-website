@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import { apiFetch } from '../lib/apiClient'
@@ -15,9 +16,11 @@ interface FormData {
 }
 
 const inquiryTypes = [
-  { value: 'enterprise', label: 'Enterprise technology' },
-  { value: 'ai', label: 'AI engineering' },
-  { value: 'startup', label: 'Startup partnership' },
+  { value: 'Book a call', label: 'Book a call' },
+  { value: 'Custom software', label: 'Custom software' },
+  { value: 'AI training', label: 'AI training' },
+  { value: 'App idea', label: 'An app idea' },
+  { value: 'Rosterio, PathIQ or Advanta HR', label: 'Rosterio, PathIQ or Advanta HR' },
   { value: 'other', label: 'Something else' },
 ]
 
@@ -25,6 +28,7 @@ const inputClass =
   'w-full px-0 py-3 bg-transparent border-b border-cream-300 text-ink text-sm placeholder-stone-400 focus:outline-none focus:border-stone-800 transition-colors'
 
 export default function Contact() {
+  const [params] = useSearchParams()
   const [form, setForm] = useState<FormData>({
     name: '',
     email: '',
@@ -33,6 +37,13 @@ export default function Contact() {
     message: '',
     type: '',
   })
+
+  // Set after the first render: the page's HTML is built without knowing the link that opened it.
+  const wantsCall = params.get('type') === 'call'
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- runs once, after hydration
+    if (wantsCall) setForm((prev) => ({ ...prev, type: 'Book a call' }))
+  }, [wantsCall])
   const [state, setState] = useState<FormState>('idle')
   const [errors, setErrors] = useState<Partial<FormData>>({})
 
@@ -75,8 +86,8 @@ export default function Contact() {
   return (
     <div className="pt-14">
       <SEO
-        title="Contact | Start a Conversation"
-        description="Talk to Ardorio about enterprise technology, AI engineering, or a startup product partnership in Australia. We respond within 24 hours."
+        title="Talk to a Custom Software Team"
+        description="Tell Ardorio about the job your systems can't do. Custom CRMs, staff apps, internal tools, AI training and new products for Australian businesses."
         canonical="/contact"
       />
       <div className="divider" />
@@ -95,10 +106,6 @@ export default function Contact() {
                 <a href="mailto:hello@ardorio.co" className="text-ink hover:underline underline-offset-4">
                   hello@ardorio.co
                 </a>
-              </div>
-              <div>
-                <p className="label mb-1.5">Response time</p>
-                <p>Within 24 hours</p>
               </div>
               <div>
                 <p className="label mb-1.5">Legal entity</p>
@@ -122,7 +129,7 @@ export default function Contact() {
                   </svg>
                 </div>
                 <h2 className="font-serif text-3xl text-ink mb-3">Message sent.</h2>
-                <p className="text-stone-600 mb-8">We'll get back to you within 24 hours.</p>
+                <p className="text-stone-600 mb-8">We'll get back to you by email.</p>
                 <button
                   onClick={() => setState('idle')}
                   className="btn-ghost"

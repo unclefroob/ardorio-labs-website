@@ -33,7 +33,7 @@ export default function ServiceLevels({ levels }: { levels: ServiceLevel[] }) {
                   'linear-gradient(135deg, rgba(134,59,255,0.16), rgba(71,191,255,0.14))',
               }}
             >
-              <level.icon size={20} strokeWidth={1.75} style={{ color: '#863BFF' }} />
+              <level.icon size={20} strokeWidth={1.75} style={{ color: 'var(--brand-text)' }} />
             </div>
             <span className="label text-stone-500">{level.tag}</span>
           </div>

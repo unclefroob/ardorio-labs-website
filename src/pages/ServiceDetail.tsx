@@ -169,7 +169,7 @@ export default function ServiceDetail() {
                         'linear-gradient(135deg, rgba(134,59,255,0.16), rgba(71,191,255,0.14))',
                     }}
                   >
-                    <c.icon size={20} strokeWidth={1.75} style={{ color: '#863BFF' }} />
+                    <c.icon size={20} strokeWidth={1.75} style={{ color: 'var(--brand-text)' }} />
                   </div>
                   <p className="font-serif text-lg text-ink mb-1.5">{c.name}</p>
                   <p className="text-sm text-stone-600 leading-relaxed">{c.description}</p>

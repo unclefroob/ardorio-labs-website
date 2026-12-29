@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion, type Variants, type Easing } from 'framer-motion'
 import { ArrowUpRight, Gauge } from 'lucide-react'
 import SEO from '../components/SEO'
+import { JsonLd } from '../site/JsonLd'
+import { breadcrumbSchema } from '../site/schema'
 
 const EASE: Easing = [0.25, 0.1, 0.25, 1]
 
@@ -62,17 +64,18 @@ export default function Work() {
   return (
     <div className="pt-14">
       <SEO
-        title="Work | Products We've Built"
-        description="Case studies from Ardorio's AI and product engagements in Australia. See how we build AI products that cut manual work and make businesses more efficient, from zero to live."
+        title="Custom Software Case Studies Australia"
+        description="How we made PathIQ, a career platform for Australian students, and Rosterio, our own rostering software. See the decisions behind each one."
         canonical="/work"
       />
+      <JsonLd data={[breadcrumbSchema({ name: 'Work', path: '/work' })]} />
       <div className="divider" />
 
       {/* Header */}
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
-            <p className="label mb-6">Our work</p>
+            <p className="label mb-6">Custom software case studies</p>
             <h1 className="font-serif text-5xl sm:text-6xl text-ink leading-tight">
               Things we've<br />
               <em>done.</em>
@@ -110,7 +113,7 @@ export default function Work() {
                 <p className="text-stone-600 leading-relaxed text-sm mb-6">{p.tagline}</p>
                 <div className="mb-6 pt-5 border-t border-cream-300">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Gauge size={13} className="text-[#863BFF]" />
+                    <Gauge size={13} className="text-[color:var(--brand-text)]" />
                     <span className="label text-stone-500">Efficiency</span>
                   </div>
                   <p className="text-stone-700 text-sm leading-relaxed">{p.outcome}</p>

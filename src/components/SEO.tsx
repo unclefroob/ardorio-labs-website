@@ -4,10 +4,12 @@ const SITE_NAME = 'Ardorio'
 const BASE_URL = 'https://ardorio.co'
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`
 const DEFAULT_DESCRIPTION =
-  'Ardorio helps Australian businesses run leaner with AI. We find the repetitive work that slows a business down, build the AI that removes it, and train teams to run it well.'
+  'Custom CRMs, staff apps, internal tools and new products for Australian businesses, with AI where it helps.'
 
 interface SEOProps {
   title?: string
+  /** The whole title, for pages that set their own ending instead of "| Ardorio". */
+  fullTitle?: string
   description?: string
   canonical: string
   ogImage?: string
@@ -16,14 +18,15 @@ interface SEOProps {
 
 export default function SEO({
   title,
+  fullTitle: wholeTitle,
   description,
   canonical,
   ogImage,
   type = 'website',
 }: SEOProps) {
-  const fullTitle = title
+  const fullTitle = wholeTitle ?? (title
     ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} | AI that makes Australian businesses more efficient`
+    : `${SITE_NAME} | Custom software for Australian businesses`)
   const desc = description || DEFAULT_DESCRIPTION
   const url = `${BASE_URL}${canonical}`
   // Absolutise a relative ogImage (e.g. "/newsroom/x.png") so social crawlers resolve it.

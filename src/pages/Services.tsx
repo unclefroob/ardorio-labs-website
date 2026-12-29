@@ -2,7 +2,21 @@ import { Link } from 'react-router-dom'
 import { motion, type Variants, type Easing } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { services } from '../data/services'
+import { pageMeta } from '../site/pageMeta'
+import { JsonLd } from '../site/JsonLd'
+import { breadcrumbSchema } from '../site/schema'
+
+const page = { name: 'Services', path: '/services' }
+
+const cards = [
+  pageMeta.CustomCRM,
+  pageMeta.StaffApps,
+  pageMeta.SpreadsheetToApp,
+  pageMeta.ClientPortals,
+  pageMeta.AIAutomation,
+  pageMeta.AITraining,
+  pageMeta.AppIdea,
+]
 
 const EASE: Easing = [0.25, 0.1, 0.25, 1]
 
@@ -19,17 +33,18 @@ export default function Services() {
   return (
     <div className="pt-14">
       <SEO
-        title="Services | AI Efficiency, Automation & Team Enablement"
-        description="Ardorio finds the slow, manual, repetitive work across your business and builds the AI that removes it, then trains your team to run it. We also build MVPs for founders fast. We build what we recommend."
+        title="Custom Software and AI Services Australia"
+        description="Custom CRMs, staff apps, client portals, spreadsheet replacements, AI automation and AI training for Australian businesses. See what each one involves."
         canonical="/services"
       />
+      <JsonLd data={[breadcrumbSchema(page)]} />
       <div className="divider" />
 
       {/* Header */}
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
-            <p className="label mb-6">Services</p>
+            <p className="label mb-6">Custom software and AI services in Australia</p>
             <h1 className="font-serif text-5xl sm:text-6xl text-ink leading-tight">
               Less manual work,<br />
               <em>more done.</em>
@@ -37,7 +52,7 @@ export default function Services() {
           </div>
           <div className="lg:col-span-5">
             <p className="text-stone-600 leading-relaxed">
-              Most of what we do comes down to one thing, helping your business get more done with less effort. We find where AI creates real leverage and build it, and we train your team to work faster with it. For founders, we also build a first product fast.
+              Software that fits how your team works, and AI where it saves real time. You can own what we make or subscribe to it, and we train your team to run it. For founders, we take a first version from idea to launch.
             </p>
           </div>
         </div>
@@ -47,9 +62,9 @@ export default function Services() {
 
       {/* Services */}
       <div className="max-w-6xl mx-auto px-6 py-16 space-y-4">
-        {services.map((s, i) => (
+        {cards.map((s, i) => (
           <motion.div
-            key={s.slug}
+            key={s.path}
             custom={i}
             initial="hidden"
             whileInView="show"
@@ -57,14 +72,14 @@ export default function Services() {
             variants={fadeUp}
           >
             <Link
-              to={`/services/${s.slug}`}
+              to={s.path}
               className="group block bg-cream-200 rounded-2xl p-8 lg:p-10 hover:bg-cream-300 transition-colors"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 lg:items-center">
                 <h2 className="lg:col-span-4 font-serif text-2xl lg:text-3xl text-ink group-hover:text-stone-700 transition-colors">
-                  {s.title}
+                  {s.name}
                 </h2>
-                <p className="lg:col-span-6 text-stone-600 leading-relaxed">{s.tagline}</p>
+                <p className="lg:col-span-6 text-stone-600 leading-relaxed">{s.description}</p>
                 <div className="lg:col-span-2 lg:text-right">
                   <span className="btn-ghost">
                     Learn more <ArrowUpRight size={14} />
