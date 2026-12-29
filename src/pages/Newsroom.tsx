@@ -68,7 +68,7 @@ export default function Newsroom() {
           </div>
           <div className="lg:col-span-5">
             <p className="text-stone-600 leading-relaxed">
-              Partnerships, new products, and company announcements, everything happening at Ardorio.
+              Partnerships, new products and company announcements.
             </p>
           </div>
         </div>
@@ -83,7 +83,8 @@ export default function Newsroom() {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-colors ${
+              aria-pressed={active === cat}
+              className={`min-h-11 px-5 rounded-full text-sm font-medium transition-colors ${
                 active === cat
                   ? 'bg-ink text-cream-100'
                   : 'bg-cream-200 text-stone-600 hover:bg-cream-300'

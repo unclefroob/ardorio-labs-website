@@ -39,7 +39,7 @@ function Node({
           transition={reduce ? undefined : { duration: 4, ease: 'easeInOut', repeat: Infinity }}
         />
       )}
-      <div className="relative rounded-xl border border-cream-300 bg-cream-100 p-4">
+      <div className="relative rounded-xl border border-cream-300 bg-cream-100 p-3 sm:p-4">
         <p className="font-serif text-lg text-ink leading-tight">{title}</p>
         <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">{caption}</p>
       </div>
@@ -71,7 +71,7 @@ export default function PathIQEvalFlow() {
   const reduce = useReducedMotion()
 
   return (
-    <div className="bg-cream-200 rounded-2xl p-8 lg:p-12">
+    <div className="bg-cream-200 rounded-2xl p-4 sm:p-8 lg:p-12">
       <motion.div
         variants={container}
         initial="hidden"
@@ -82,8 +82,8 @@ export default function PathIQEvalFlow() {
         {/* Entry */}
         <div className="mx-auto w-full sm:max-w-xs">
           <Node
-            title="Response submitted"
-            caption="A student completes a simulation task and submits their answer."
+            title="The student answers"
+            caption="They finish a task in the simulation and send it in."
             reduce={reduce}
           />
         </div>
@@ -97,28 +97,28 @@ export default function PathIQEvalFlow() {
         </motion.div>
 
         {/* Two lanes */}
-        <div className="grid grid-cols-2 gap-4 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-8 items-stretch">
           {/* Open-ended lane */}
           <div className="flex flex-col">
             <motion.p variants={item} className="label text-stone-500 text-center mb-3">
-              Open-ended
+              Written answers
             </motion.p>
             <Node
-              title="Prompt assembled"
-              caption="Simulation title, task, scenario and the CMS-authored rubric are injected into a stored template at call time."
+              title="The guide is added"
+              caption="The task, the scenario and the school’s marking guide go in with the answer."
               reduce={reduce}
             />
             <VConn reduce={reduce} />
             <Node
-              title="Claude evaluates"
-              caption="Open-ended tasks are dispatched in parallel, each call wrapped in its own timeout."
+              title="Claude marks it"
+              caption="Several answers are marked at once, each with a time limit."
               glow
               reduce={reduce}
             />
             <VConn reduce={reduce} />
             <Node
-              title="Score parsed"
-              caption="The JSON reply is parsed to a score and feedback, with the score clamped to a valid 0–100 range."
+              title="The score is checked"
+              caption="Every score has to land between 0 and 100."
               reduce={reduce}
             />
           </div>
@@ -126,11 +126,11 @@ export default function PathIQEvalFlow() {
           {/* Structured lane */}
           <div className="flex flex-col">
             <motion.p variants={item} className="label text-stone-500 text-center mb-3">
-              Structured
+              Right or wrong
             </motion.p>
             <Node
-              title="Deterministic scoring"
-              caption="Multiple choice, ranking, checkbox and numeric answers are scored by rules. No model call, so results are fully reproducible."
+              title="Fixed rules score it"
+              caption="Multiple choice, ranking, tick boxes and numbers. The same answer always gets the same score."
               reduce={reduce}
             />
             {/* filler line down to the merge, so both lanes bottom-align */}
@@ -153,8 +153,8 @@ export default function PathIQEvalFlow() {
         {/* Exit */}
         <div className="mx-auto w-full sm:max-w-xs">
           <Node
-            title="Feedback to student"
-            caption="A personalised result in seconds. A failed AI call degrades to a safe fallback, never an error."
+            title="Feedback in seconds"
+            caption="If the AI can’t be reached, the student still gets a result."
             reduce={reduce}
           />
         </div>

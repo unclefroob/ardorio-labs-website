@@ -85,7 +85,12 @@ export default function AdvantaHR() {
                 <span style={{ fontWeight: 600, fontSize: 22 }}>4</span>
               </div>
             </div>
-            <div className="scroll-x">
+            <div
+              className="scroll-x"
+              tabIndex={0}
+              role="region"
+              aria-label="Example results by team"
+            >
               <table
                 style={{
                   width: '100%',
@@ -196,7 +201,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.25s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -209,7 +214,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.50s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -235,7 +240,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '1.00s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -261,7 +266,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.00s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -300,7 +305,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.75s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -339,7 +344,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.00s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -352,7 +357,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.25s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -391,7 +396,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '1.00s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -456,7 +461,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.75s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',
@@ -508,7 +513,7 @@ export default function AdvantaHR() {
                       className="cell-in"
                       style={{
                         animationDelay: '0.25s',
-                        background: '#1F8A78',
+                        background: '#1A7868',
                         color: '#FFFFFF',
                         borderRadius: 8,
                         padding: '15px 14px',

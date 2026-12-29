@@ -6,62 +6,55 @@ import { JsonLd } from '../../site/JsonLd'
 import { breadcrumbSchema } from '../../site/schema'
 
 const scope = [
-  'Product strategy and positioning',
-  'Full-stack web application',
-  'Scheduling and auto-fill engine',
-  'Shift marketplace and swap workflow',
-  'GPS time & attendance',
+  'Product strategy',
+  'Web app for managers',
+  'Rostering and Magic Fill',
+  'Open shifts and shift swaps',
+  'GPS clock-in and timesheets',
   'Payroll export',
-  'iOS & Android mobile apps',
-  'Stripe billing integration',
-  'Go-to-market and launch',
+  'iPhone and Android apps',
+  'Billing through Stripe',
+  'Launch',
 ]
 
 const outcomes = [
-  { value: '0 → 1', label: 'Full build' },
-  { value: '2 plans', label: 'Monetisation' },
-  { value: 'iOS + Android', label: 'Mobile apps' },
-  { value: 'Live', label: 'rosterio.app' },
+  { value: 'All of it', label: 'Designed and made by us' },
+  { value: 'AU and NZ', label: 'Rule checks, plus two US states' },
+  { value: 'iPhone, Android', label: 'Staff apps' },
+  { value: 'Live', label: 'at rosterio.app' },
 ]
 
 const productFeatures = [
   {
-    index: '01',
-    title: 'Roster management without the spreadsheet',
-    body: `Most shift businesses still build rosters in Excel, or worse, a whiteboard. Rosterio replaces that with a drag-and-drop scheduler that shows your labour cost in real time as you add shifts, lets you save recurring schedules as templates, and publishes to the whole team in one click. Multi-location support is built in from the start, not bolted on later.`,
+    title: 'Rosters without the spreadsheet',
+    body: `Plenty of businesses still do the roster in Excel or on a whiteboard. In Rosterio you drag people onto shifts and see the wage cost change as you go. You can save a good week as a template, publish to the whole team in one click and roster more than one location.`,
   },
   {
-    index: '02',
-    title: 'Auto-fill that actually thinks',
-    body: `The auto-fill engine assigns staff to unfilled shifts in under a second. It considers role eligibility, declared availability, weekly hour balance across the team, and cost, so the roster it generates isn't just filled, it's fair and within budget. Managers review the result, make any tweaks, and publish. A full week's roster that used to take an hour takes five minutes.`,
+    title: 'Magic Fill does the first pass',
+    body: `Magic Fill suggests people for the empty shifts. It looks at who can do the role, who’s available, how many hours they already have and what they cost. The manager checks the suggestions, changes what they like and publishes.`,
   },
   {
-    index: '03',
-    title: 'A marketplace for open shifts',
-    body: `When a shift can't be covered, managers post it to the marketplace. Staff browse open shifts from the mobile app and claim the ones they want, with no group chat required. The manager gets a one-tap approval notification. The shift fills. No back-and-forth. Rosterio keeps a full audit trail of every claim and approval in case payroll or compliance ever needs it.`,
+    title: 'Staff pick up open shifts',
+    body: `When a shift can’t be covered, the manager offers it to the team. Staff see it on their phones and claim it, and the manager approves it, so nobody has to chase replies in a group chat. Rosterio keeps a record of every claim and approval.`,
   },
   {
-    index: '04',
-    title: 'GPS clock-in that closes the payroll loop',
-    body: `Staff clock in and out from the mobile app. GPS verification confirms they're on-site without requiring a dedicated hardware terminal. Timesheets auto-generate from the clock records and go to managers for approval before export. The result is payroll data that flows directly from the roster, with fewer errors, less manual reconciliation, and a CSV that any payroll provider can import.`,
+    title: 'Clock-ins that lead to pay',
+    body: `Staff clock in and out on their phones, and GPS checks they’re at work, so you don’t need a time clock on the wall. Timesheets fill in from those times and go to the manager to approve. Then you send them to Xero, or export a file for MYOB, Employment Hero and others.`,
   },
 ]
 
 const engineDetails = [
   {
-    index: '01',
-    title: 'Constraint satisfaction in a single pass',
-    body: `The auto-fill engine doesn't brute-force combinations. It scores each candidate against every open shift using a weighted function of role match, availability, hours already scheduled, and hourly cost, then assigns greedily in a single pass ordered by constraint tightness. Shifts with fewer eligible staff are filled first, so the engine doesn't paint itself into a corner. It runs in under a second on a full week's roster regardless of team size.`,
+    title: 'People who can’t work it are ruled out',
+    body: `Magic Fill starts with the people who hold the role, then takes out anyone on leave, already working or missing a certificate the shift needs. It also counts the shifts it has just handed out, so the limits you set on hours and rest still hold.`,
   },
   {
-    index: '02',
-    title: 'Fairness as a first-class constraint',
-    body: `Hour balance across the team isn't an afterthought. Each candidate's hours-so-far are factored directly into the assignment score, with configurable weighting. The engine tends to distribute shifts equitably without needing a separate rebalancing pass. Managers who care about fairness get it by default; managers who care about cost can dial the cost weight up and the fairness weight down.`,
+    title: 'You choose what matters most',
+    body: `By default it shares hours fairly, so people with fewer hours come first. Managers can put cost first instead, or the certificates a shift asks for.`,
   },
   {
-    index: '03',
-    title: 'Real-time labour cost in the scheduler',
-    body: `As a manager adds or moves shifts, the estimated labour cost updates immediately, before they publish. The figure accounts for each staff member's hourly rate and the hours assigned that week. Managers see the cost consequence of every scheduling decision in real time, which means fewer "wait, how much?" moments when payroll runs.`,
+    title: 'The cost shows as you go',
+    body: `The estimated wage cost changes as you add or move shifts, using each person’s rate and hours. You see it before you publish, which saves the surprise on payday.`,
   },
 ]
 
@@ -70,7 +63,7 @@ export default function RosterioCaseStudy() {
     <div className="pt-14">
       <SEO
         title="How We Built Rosterio Rostering Software"
-        description="How Ardorio made Rosterio, its own rostering software for shift-based businesses, from scheduling and auto-fill to GPS clock-in and payroll export."
+        description="How Ardorio made Rosterio, its own rostering software for shift-based businesses, from rosters and Magic Fill to GPS clock-in and payroll."
         canonical="/work/rosterio"
         type="article"
       />
@@ -100,18 +93,18 @@ export default function RosterioCaseStudy() {
           <div className="lg:col-span-7">
             <div className="flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 rounded-full bg-green-500" />
-              <span className="label">Live · rosterio.app</span>
+              <span className="label">Live at rosterio.app</span>
             </div>
             <h1 className="font-serif text-5xl sm:text-6xl text-ink leading-tight">
               Rosterio
             </h1>
             <p className="text-stone-500 text-sm mt-2">
-              Workforce operating system for shift-based businesses
+              Rostering software for businesses that run on shifts
             </p>
           </div>
           <div className="lg:col-span-5 flex flex-col gap-4">
             <p className="text-stone-600 leading-relaxed">
-              Rosterio is Ardorio's own product, built from the ground up across strategy, product, engineering, and launch. Scheduling, attendance, payroll, mobile. One platform for every part of running a shift team.
+              Rosterio is our own product. It covers rosters, clock-ins, leave and timesheets ready for payroll, and we designed, made and launched all of it.
             </p>
             <a
               href="https://rosterio.app"
@@ -148,19 +141,19 @@ export default function RosterioCaseStudy() {
           <div className="lg:col-span-4">
             <p className="label mb-4">The product</p>
             <h2 className="font-serif text-3xl text-ink">
-              Shift management,<br />
-              <em>end to end.</em>
+              From the roster<br />
+              <em>to payday.</em>
             </h2>
           </div>
           <div className="lg:col-span-7 space-y-5 text-stone-700 leading-relaxed">
             <p>
-              Rosterio is a workforce operating system for businesses that run on shifts, like hospitality, retail, healthcare, and venues. The kind of businesses where the roster is built on a Sunday, half the team messages in sick on Wednesday, and payroll is reconciled by hand on Friday afternoon.
+              Rosterio is for businesses that run on shifts, like hospitality, retail, healthcare and venues. The roster gets done on a Sunday, people call in sick on Wednesday and somebody sorts out the pay by hand on Friday afternoon.
             </p>
             <p>
-              The platform covers the full lifecycle: scheduling, publishing, auto-filling gaps, handling swap requests, tracking attendance with GPS clock-in, and exporting timesheets straight to payroll. Staff get a mobile app on iOS and Android that keeps them across their schedule without needing to check a group chat.
+              It handles making and publishing the roster, filling the gaps, swaps, GPS clock-ins and sending timesheets to payroll. Staff get an iPhone or Android app, so they can check their shifts without scrolling through a group chat.
             </p>
             <p>
-              Rosterio is our own product. We designed it, built it from the ground up across product strategy, full-stack application, scheduling engine, mobile, billing, and launch, and we run it today.
+              We run it ourselves today, so we deal with the same things our clients do once their software is live.
             </p>
           </div>
         </div>
@@ -174,11 +167,11 @@ export default function RosterioCaseStudy() {
           <p className="label mb-4">What managers get</p>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <h2 className="font-serif text-3xl text-ink lg:col-span-5">
-              From roster to payroll,<br />
-              <em>without the friction.</em>
+              The weekly jobs<br />
+              <em>it takes off you.</em>
             </h2>
             <p className="text-stone-600 leading-relaxed lg:col-span-6">
-              Every feature in Rosterio was built around a specific frustration that managers of shift-based teams deal with every week. Less time in a spreadsheet, fewer messages, no payroll surprises.
+              Each part of Rosterio started with something that annoys managers every week, like rebuilding a spreadsheet, chasing replies or finding a mistake on payday.
             </p>
           </div>
         </div>
@@ -186,7 +179,7 @@ export default function RosterioCaseStudy() {
         <div>
           {productFeatures.map((item, i) => (
             <motion.div
-              key={item.index}
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
@@ -194,7 +187,6 @@ export default function RosterioCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -210,14 +202,14 @@ export default function RosterioCaseStudy() {
       {/* Scheduling engine section */}
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="mb-12">
-          <p className="label mb-4">Scheduling engine</p>
+          <p className="label mb-4">Magic Fill</p>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <h2 className="font-serif text-3xl text-ink lg:col-span-5">
-              Auto-fill that runs<br />
-              <em>in under a second.</em>
+              How it picks<br />
+              <em>the right person.</em>
             </h2>
             <p className="text-stone-600 leading-relaxed lg:col-span-6">
-              The auto-fill engine isn't a random assignment. It's a constraint-aware scheduler that considers roles, availability, cost, and fairness simultaneously, and shows the cost impact of every decision before the roster goes out.
+              Magic Fill weighs up roles, availability, cost and fairness together. Nothing goes out until a manager has looked at it.
             </p>
           </div>
         </div>
@@ -225,7 +217,7 @@ export default function RosterioCaseStudy() {
         <div>
           {engineDetails.map((item, i) => (
             <motion.div
-              key={item.index}
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
@@ -233,7 +225,6 @@ export default function RosterioCaseStudy() {
               className="py-8 border-b border-cream-300 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               <div className="lg:col-span-4 flex items-start gap-4">
-                <span className="label shrink-0 pt-0.5 w-6" style={{ color: 'var(--brand-text)' }}>{item.index}</span>
                 <h3 className="font-serif text-xl text-ink">{item.title}</h3>
               </div>
               <p className="lg:col-span-8 text-stone-600 leading-relaxed text-sm">
@@ -253,7 +244,7 @@ export default function RosterioCaseStudy() {
             <p className="label mb-4">Scope</p>
             <h2 className="font-serif text-3xl text-ink">Everything,<br /><em>end to end.</em></h2>
             <p className="text-stone-500 text-sm mt-4 leading-relaxed">
-              One team that owned product, engineering, and launch.
+              One team did the product, the engineering and the launch.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -287,19 +278,19 @@ export default function RosterioCaseStudy() {
                 From roster to payroll<br />in one place.
               </h2>
               <p className="text-stone-600 leading-relaxed text-sm mb-5">
-                The workflow follows the real cadence of a shift business. Build the roster, publish it, handle the week's changes as they happen, then close out with timesheets that are already approved and ready to export.
+                Rosterio follows the way the week goes. You make the roster and publish it, deal with changes as they come up, then finish with timesheets that are approved and ready for payroll.
               </p>
               <p className="text-stone-600 leading-relaxed text-sm">
-                Staff interact through the mobile app, viewing their schedule, picking up open shifts, requesting swaps, and clocking in. Everything flows back to the manager view without a message being sent.
+                Staff use the app to see their shifts, pick up open ones, ask for swaps and clock in. Managers see it all in one place.
               </p>
             </div>
             <div className="space-y-4">
               {[
-                { step: '01', label: 'Build the roster', detail: 'Drag, drop, or let auto-fill handle it in one click' },
-                { step: '02', label: 'Publish to the team', detail: 'Staff get notified instantly on mobile' },
+                { step: '01', label: 'Build the roster', detail: 'Drag people on, or start with Magic Fill' },
+                { step: '02', label: 'Publish to the team', detail: 'Staff get a notification on their phones' },
                 { step: '03', label: 'Manage the week', detail: 'Approve swaps and open-shift claims as they come in' },
-                { step: '04', label: 'Track attendance', detail: 'GPS clock-in generates timesheets automatically' },
-                { step: '05', label: 'Export to payroll', detail: 'Approved timesheets export as CSV to any provider' },
+                { step: '04', label: 'Track attendance', detail: 'Timesheets fill in from GPS clock-ins' },
+                { step: '05', label: 'Export to payroll', detail: 'Send to Xero, or export for MYOB and others' },
               ].map((row) => (
                 <div key={row.step} className="flex items-start gap-4 p-4 bg-cream-100/70 rounded-xl">
                   <span className="label shrink-0 pt-0.5" style={{ color: 'var(--brand-text)' }}>{row.step}</span>
@@ -316,14 +307,12 @@ export default function RosterioCaseStudy() {
 
       <div className="divider" />
 
-      <div className="divider" />
-
       {/* Footer CTA */}
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-2xl text-ink">Rosterio is ours. See what it does today.</h2>
-            <p className="text-stone-600 mt-1 text-sm">Including the award engine that applies your own compliance rules.</p>
+            <p className="text-stone-600 mt-1 text-sm">It checks every shift against the award rules you set.</p>
           </div>
           <Link to="/rosterio" className="btn-primary shrink-0">
             Explore Rosterio

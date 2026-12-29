@@ -13,9 +13,9 @@ const item: Variants = {
 }
 
 const markets = [
-  { name: 'Students', line: 'Make a confident, evidence-based decision about what to study and why.' },
-  { name: 'Schools', line: 'Stronger career-guidance outcomes, backed by how students actually perform.' },
-  { name: 'Universities', line: 'Connect prospective students to the programmes that genuinely fit them.' },
+  { name: 'Students', line: 'Choose what to study after trying the work.' },
+  { name: 'Schools', line: 'Careers advice that starts from how students did.' },
+  { name: 'Universities', line: 'Meet future students who suit your courses.' },
 ]
 
 export default function PathIQMarkets() {
@@ -54,9 +54,9 @@ export default function PathIQMarkets() {
         variants={item}
         className="mt-4 sm:mt-0 rounded-2xl border border-cream-300 bg-cream-100 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1.5 sm:gap-3 text-center"
       >
-        <span className="font-serif text-lg text-ink">One PathIQ platform</span>
+        <span className="font-serif text-lg text-ink">One PathIQ</span>
         <span className="hidden sm:inline text-cream-400" aria-hidden>·</span>
-        <span className="label text-stone-500">separate catalogues and configurations for each</span>
+        <span className="label text-stone-500">with separate careers, degrees and settings for each</span>
       </motion.div>
     </motion.div>
   )

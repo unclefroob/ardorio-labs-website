@@ -41,32 +41,32 @@ const capabilities: Capability[] = [
   {
     icon: BookOpen,
     title: 'AI Brain',
-    body: 'Answers drawn from your own knowledge, with citations back to the source. Your team asks in plain language and gets the right answer, not a guess.',
+    body: 'Answers drawn from your own knowledge, with citations back to the source. Your team asks in plain English and can check where each answer came from.',
   },
   {
     icon: Bot,
     title: 'Assistant',
-    body: 'A conversational assistant that works across your tools and takes real actions, inside clear guardrails you set.',
+    body: 'Ask it to do something and it works across your tools, within limits you set.',
   },
   {
     icon: PenTool,
     title: 'Drafting in your voice',
-    body: 'Emails, documents, and content written the way your business writes them, so the first draft is already most of the way there.',
+    body: 'Emails, documents and other content written the way your business writes, so you’re editing a good first draft.',
   },
   {
     icon: Network,
-    title: 'CRM intelligence',
-    body: 'Reads your CRM and surfaces the opportunities hiding in it, the follow-ups and matches your team would miss by hand.',
+    title: 'Follow-ups from your CRM',
+    body: 'Reads your CRM and finds the follow-ups and matches your team would otherwise miss.',
   },
   {
     icon: Workflow,
-    title: 'Pipelines',
-    body: 'No-code automations that pull the information, generate the work, and push it back to your systems, running on their own.',
+    title: 'Automations',
+    body: 'Collects the information, does the work and puts it back in your systems without anyone starting it. You set them up without code.',
   },
   {
     icon: Gauge,
-    title: 'Work done, in plain terms',
-    body: 'A dashboard showing exactly what the AI handled this month, measured as work done rather than tokens or jargon.',
+    title: 'See what it did',
+    body: 'A dashboard shows what the AI handled this month, in jobs done.',
   },
 ]
 
@@ -80,22 +80,22 @@ const steps: Step[] = [
   {
     icon: Search,
     title: 'We learn your business',
-    body: 'We start by taking in your content, your tone, and the way you actually work, so the layer is yours from day one.',
+    body: 'We start with your documents, your tone and how you work.',
   },
   {
     icon: SlidersHorizontal,
     title: 'We tune it to you',
-    body: 'We shape the AI Brain and the assistant around your knowledge and process, and set the guardrails for safe use.',
+    body: 'We set up the AI Brain and the assistant around what you know and do, with limits on what they can touch.',
   },
   {
     icon: Users,
     title: 'Your team uses it',
-    body: 'It sits alongside the tools your team already has. No rip-and-replace, and no long rollout to get value.',
+    body: 'It works next to the tools your team already has, so you don’t have to replace anything.',
   },
   {
     icon: LineChart,
-    title: 'You see the work done',
-    body: 'You get a clear view of what the AI handled each month, and we keep refining it with you as you go.',
+    title: 'You see what it did',
+    body: 'You can see what the AI handled each month, and we keep improving it with you.',
   },
 ]
 
@@ -126,14 +126,12 @@ export default function ArdorioAI() {
         <div className="relative z-[1] max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12 items-center">
             <div className="lg:col-span-7">
-              <p className="label mb-6">Ardorio AI, an assistant that knows your business</p>
+              <p className="label mb-6">Ardorio AI, an AI assistant for business knowledge</p>
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-ink">
-                An AI layer for
-                <br />
-                your <em>business.</em>
+                An assistant that knows your business
               </h1>
               <p className="text-stone-600 text-lg leading-relaxed mt-8 mb-8 max-w-lg">
-                Ardorio AI sits on top of the tools and data you already use. It answers from your own knowledge, drafts in your voice, and does the repetitive work your team does by hand. We set it up for you, tuned to how your business actually works.
+                Ardorio AI sits on top of the tools and data you already use. It answers from your own knowledge, drafts in your voice, and does the repetitive work your team does by hand. We set it up for you around how your business works.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link to="/contact" className="btn-primary">
@@ -168,10 +166,10 @@ export default function ArdorioAI() {
           </div>
           <div className="lg:col-span-8">
             <p className="font-serif text-2xl sm:text-3xl text-ink leading-snug">
-              Most businesses don't need to replace their systems. They need an AI layer on top that does the work.
+              Most businesses don’t need to replace their systems. They need something on top that does the work.
             </p>
             <p className="text-stone-600 leading-relaxed mt-6 max-w-2xl">
-              Ardorio AI is that layer. Rather than another subscription bolted onto the pile, it is a system built around your knowledge and your process, that your team owns the value of. It is the same AI layer we build custom for clients, made repeatable so you can adopt it rather than commission it.
+              Ardorio AI is set up around what your business knows and how you do things. It’s the same kind of assistant we make for clients from scratch, ready to use so you don’t have to start from nothing.
             </p>
           </div>
         </div>
@@ -192,7 +190,7 @@ export default function ArdorioAI() {
           />
         </div>
         <div className="relative z-[1] mb-10">
-          <p className="label">What it does</p>
+          <h2 className="font-serif text-3xl text-ink">What it does</h2>
         </div>
         <div className="relative z-[1] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {capabilities.map((c, i) => {
@@ -223,7 +221,7 @@ export default function ArdorioAI() {
       {/* How it works */}
       <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-16 scroll-mt-20">
         <div className="flex items-baseline justify-between mb-10">
-          <p className="label">How it works</p>
+          <h2 className="font-serif text-3xl text-ink">How it works</h2>
           <p className="label text-stone-500">Done for you</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
@@ -274,7 +272,7 @@ export default function ArdorioAI() {
               See it on your business.
             </h2>
             <p className="text-stone-600 mt-2">
-              We'll show you the AI layer running on work like yours.
+              We’ll show you Ardorio AI on work like yours.
             </p>
           </div>
           <Link to="/contact" className="btn-primary shrink-0">

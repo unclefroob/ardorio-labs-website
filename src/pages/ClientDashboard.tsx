@@ -1,3 +1,4 @@
+import NotFound from '../site/pages/NotFound'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import type { ClientProject, Comment, Note } from '../types/dashboard'
@@ -108,16 +109,8 @@ export default function ClientDashboard() {
     </div>
   )
 
-  if (status === 'not-found') return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center">
-      <p className="label mb-4">404</p>
-      <h1 className="font-serif text-4xl text-ink mb-3">We can't find that project.</h1>
-      <p className="text-stone-600 text-sm max-w-sm">
-        If you're a client, check your URL or contact your Ardorio project lead.
-      </p>
-      <a href="https://ardorio.co" className="btn-ghost mt-8">Back to ardorio.co</a>
-    </div>
-  )
+  // Any one-part address that isn't a page lands here, so most are mistyped links.
+  if (status === 'not-found') return <NotFound />
 
   if (status === 'error') return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center">
