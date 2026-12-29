@@ -41,6 +41,7 @@ export default function Contact() {
   // Set after the first render: the page's HTML is built without knowing the link that opened it.
   const wantsCall = params.get('type') === 'call'
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- runs once, after hydration
     if (wantsCall) setForm((prev) => ({ ...prev, type: 'Book a call' }))
   }, [wantsCall])
   const [state, setState] = useState<FormState>('idle')
